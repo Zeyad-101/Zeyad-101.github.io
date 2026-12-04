@@ -1,0 +1,42 @@
+[
+  {
+    "role": "Software Operations Manager",
+    "org": "NEO Medical Communications · Remote, part-time",
+    "dateRange": "Oct 2026 – Present",
+    "metrics": [
+      { "number": "26", "label": "n8n workflows" },
+      { "number": "20–30", "label": "leads scored a day" },
+      { "number": "~$11", "label": "running cost a month" }
+    ],
+    "bullets": [
+      "Built the company's business-development agent on a self-hosted n8n server: workflows that collect leads from LinkedIn, job boards, news feeds and email alerts, then clean and score them with the Claude API.",
+      "Kept a person in the loop: nothing is sent until it is approved in Telegram.",
+      "Added a Google Sheets CRM that keeps every lead in one place, and a scheduled Claude auditor that flags drops in output quality and suggests fixes, backed by 100+ JavaScript test files."
+    ]
+  },
+  {
+    "role": "Software Engineer Intern",
+    "org": "SYNK · Remote",
+    "dateRange": "Aug 2026 – Sep 2026",
+    "metrics": [],
+    "bullets": [
+      "Built frontend features in React and JavaScript for Synk, a browser-based virtual events platform.",
+      "Ran automated and manual tests across devices to catch reliability issues before release."
+    ]
+  },
+  {
+    "role": "Software Automation Specialist",
+    "org": "Spinners Creative Agency · Dubai (Remote)",
+    "dateRange": "Jul 2024 – Jul 2025",
+    "metrics": [
+      { "number": "5", "label": "automation pipelines" },
+      { "number": "3+ hrs/wk", "label": "manual work saved" },
+      { "number": "2h → 20m", "label": "client onboarding" }
+    ],
+    "bullets": [
+      "Built 5 n8n and Power Automate pipelines on the Lemlist and Google Sheets APIs, saving clients 3+ hours of manual work a week.",
+      "Wrote Python scripts to validate client data and generate reports, cutting client onboarding from 2 hours to 20 minutes.",
+      "Audited the data and automation setups of 100+ prospects and found the gaps that turned 6 of them into clients."
+    ]
+  }
+]

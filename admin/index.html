@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ZW_ dashboard</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Inter:wght@400;600;700;900&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+
+  <!-- Sign in -->
+  <main id="login" class="login" hidden>
+    <div class="card login-card">
+      <span class="prompt">$ sudo ./dashboard</span>
+      <h1>Portfolio dashboard</h1>
+      <p class="muted">Edit your projects, experience, awards and skills. Changes are committed to
+        <span class="mono">Zeyad-101.github.io</span> and go live about a minute later.</p>
+
+      <form id="login-form" class="login-form">
+        <label for="token" class="field-label">GitHub token</label>
+        <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required>
+        <label class="check"><input id="remember" type="checkbox" checked> Remember on this device</label>
+        <p id="login-error" class="error" role="alert" hidden></p>
+        <button class="btn btn-primary" type="submit">Connect</button>
+      </form>
+
+      <details class="howto">
+        <summary>How to make a token (2 minutes)</summary>
+        <ol>
+          <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub → New fine-grained token</a>.</li>
+          <li>Name it <span class="mono">portfolio dashboard</span> and pick an expiry.</li>
+          <li><b>Repository access:</b> Only select repositories → <span class="mono">Zeyad-101.github.io</span>.</li>
+          <li><b>Permissions → Repository:</b> Contents → <b>Read and write</b>. Optionally Actions → Read-only to see deploy status.</li>
+          <li>Generate, copy, and paste it above.</li>
+        </ol>
+        <p class="muted">The token only ever goes to api.github.com. It can't touch your other repos.
+          Don't tick "Remember" on a shared computer.</p>
+      </details>
+    </div>
+  </main>
+
+  <!-- Dashboard -->
+  <div id="app" class="app" hidden>
+    <aside class="side">
+      <a href="../" class="side-logo mono" target="_blank" rel="noopener">ZW_ <span>dashboard</span></a>
+      <nav class="side-nav" id="side-nav" aria-label="Sections"></nav>
+      <div class="side-foot">
+        <a class="deploy" id="deploy" href="https://github.com/Zeyad-101/Zeyad-101.github.io/actions" target="_blank" rel="noopener noreferrer">
+          <i></i><span>Checking deploy…</span>
+        </a>
+        <a href="../" target="_blank" rel="noopener" class="side-link mono">Open live site -&gt;</a>
+        <button id="logout" class="side-link mono" type="button">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main" id="main">
+      <p class="muted loading">Loading content from GitHub…</p>
+    </main>
+
+    <div class="savebar" id="savebar" hidden>
+      <span id="dirty-label" class="mono"></span>
+      <div class="savebar-actions">
+        <button id="discard" class="btn btn-ghost" type="button">Discard</button>
+        <button id="preview" class="btn btn-ghost" type="button">Preview</button>
+        <button id="save" class="btn btn-primary" type="button">Save &amp; publish</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

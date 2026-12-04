@@ -1,0 +1,256 @@
+{
+  "featured": [
+    {
+      "slug": "keypeer",
+      "tag": "Security · Browser extension",
+      "title": "Keypeer",
+      "description": "A password manager that lives entirely in the browser. No server, no account, no network calls: the vault is encrypted on your machine and the key never touches disk.",
+      "highlights": [
+        "AES-256-GCM per entry, key derived with Argon2id and held only in background-worker memory",
+        "Login-form detection for one-click autofill and save prompts",
+        "Idle auto-lock, encrypted export/import, Vitest unit tests for crypto and storage"
+      ],
+      "stack": [
+        "TypeScript",
+        "React",
+        "Vite",
+        "Web Crypto",
+        "Chrome MV3"
+      ],
+      "links": [
+        {
+          "label": "Source",
+          "url": "https://github.com/Zeyad-101/Keypeer"
+        }
+      ],
+      "terminal": [
+        "master password",
+        "  └─ Argon2id ─► 256-bit key (memory only)",
+        "entry ─► AES-256-GCM ─► chrome.storage.local",
+        "idle timeout ─► key wiped ─► vault locked"
+      ],
+      "image": "assets/projects/keypeer.jpg",
+      "imageAlt": "Keypeer popup: the unlock screen and the vault list with saved logins",
+      "imagePosition": "center"
+    },
+    {
+      "slug": "jobops",
+      "tag": "Open source",
+      "title": "JobOps",
+      "description": "Contributor to a self-hosted job-search platform with 800+ users that reached #3 on GitHub Trending for TypeScript.",
+      "highlights": [
+        "4 merged pull requests",
+        "Built the WUZZUF and Khamsat job-board extractors with unit-tested parsers",
+        "Wired both into the Docker build and the extractor health checks"
+      ],
+      "stack": [
+        "TypeScript",
+        "Node.js",
+        "Cheerio",
+        "Docker",
+        "Vitest"
+      ],
+      "links": [
+        {
+          "label": "Merged PRs",
+          "url": "https://github.com/DaKheera47/job-ops/pulls?q=is%3Apr+author%3AZeyad-101+is%3Amerged"
+        },
+        {
+          "label": "Project",
+          "url": "https://github.com/DaKheera47/job-ops"
+        }
+      ],
+      "terminal": [
+        "$ git log --author=Zeyad-101 --oneline",
+        "feat(extractors): add WUZZUF HTML scraper (#502)",
+        "feat(extractors): add Khamsat HTML scraper (#501)",
+        "docs: add extractors to readme (#512)",
+        "docs: add special thanks section (#507)"
+      ],
+      "image": "assets/projects/jobops.jpg",
+      "imageAlt": "JobOps orchestrator: ranked job matches with a fit assessment and tailored summary"
+    },
+    {
+      "slug": "planova",
+      "tag": "Desktop app",
+      "title": "Planova",
+      "description": "Project planning for student software teams: it splits the work by skill and workload, tracks who did what, and keeps handoffs from getting lost.",
+      "highlights": [
+        "Event-sourced: append-only JSON event files, with all state rebuilt from projections on start-up",
+        "Chaos Slicer assigns tasks by weighted skill match, workload levelling and priority",
+        "53 test suites; Qt 6 is the only dependency"
+      ],
+      "stack": [
+        "C++17",
+        "Qt 6",
+        "CMake",
+        "Event sourcing"
+      ],
+      "links": [
+        {
+          "label": "Source",
+          "url": "https://github.com/Zeyad-101/planova"
+        }
+      ],
+      "image": "assets/projects/planova.jpg",
+      "imageAlt": "Planova overview: task status, sprint velocity, team contribution and handoff pins"
+    },
+    {
+      "slug": "git-pulse",
+      "tag": "Web app",
+      "title": "Git-Pulse",
+      "description": "Turns any GitHub profile into an RPG character sheet: level, class, rank tier, achievements and a repo-hygiene radar, plus an AI-written roast.",
+      "highlights": [
+        "Scoring logic written as pure, unit-tested functions over the GitHub REST API",
+        "LLM roast via Groq with a deterministic fallback when no key is set",
+        "Client-side PNG card export on canvas"
+      ],
+      "stack": [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "Tailwind",
+        "Groq"
+      ],
+      "links": [
+        {
+          "label": "Live demo",
+          "url": "https://git-pulse-ruby.vercel.app/"
+        },
+        {
+          "label": "Source",
+          "url": "https://github.com/Zeyad-101/Git-Pulse"
+        }
+      ],
+      "terminal": [
+        "GET /users/:name/repos",
+        "  └─ analysis.ts ─► XP · class · rank",
+        "  └─ hygiene.ts  ─► licenses · READMEs",
+        "  └─ groq.ts     ─► roast (or fallback)",
+        "card.png exported client-side"
+      ],
+      "image": "assets/projects/git-pulse.jpg",
+      "imageAlt": "Git-Pulse character sheet for Zeyad-101: level, power level and repo stats",
+      "imagePosition": "center"
+    },
+    {
+      "slug": "bmo",
+      "tag": "Embedded · AI",
+      "title": "BMO AI Assistant",
+      "description": "A hand-built, cardboard-bodied voice assistant on an ESP32. Type a prompt and BMO answers out loud through GPT-4o and text-to-speech, with the reply on its OLED face.",
+      "highlights": [
+        "HTTPS calls to GPT-4o and OpenAI TTS straight from the ESP32 over Wi-Fi",
+        "Two sketches: the full build with the OLED, and an audio-only version for bring-up",
+        "Hand-painted body with BMO's face, D-pad and buttons; my most-starred repo"
+      ],
+      "stack": [
+        "C++",
+        "Arduino",
+        "ESP32",
+        "OpenAI API"
+      ],
+      "links": [
+        {
+          "label": "Source",
+          "url": "https://github.com/Zeyad-101/BMO-AI-assistant"
+        }
+      ],
+      "image": "assets/projects/bmo.jpg",
+      "imageAlt": "The cardboard BMO assistant on a desk, its OLED face glowing",
+      "imagePosition": "center 35%"
+    },
+    {
+      "slug": "khatak",
+      "tag": "Web app",
+      "title": "Khatak",
+      "description": "A Cairo Metro route planner with 20+ users. Pick two stations and it finds the fastest route, estimates the fare, and counts the stops and line changes.",
+      "highlights": [
+        "Shortest-path search across all 89 stations, including Line 3's two branches at Kit Kat",
+        "Full English/Arabic toggle with a true right-to-left layout",
+        "Live rush-hour read on the Cairo clock; plain JavaScript, no build step"
+      ],
+      "stack": [
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Graph search",
+        "i18n"
+      ],
+      "links": [
+        {
+          "label": "Live demo",
+          "url": "https://khatak-two.vercel.app/"
+        },
+        {
+          "label": "Source",
+          "url": "https://github.com/Zeyad-101/Khatak"
+        }
+      ],
+      "terminal": [
+        "$ khatak --from Sadat --to Attaba",
+        "  └─ Line 2 · 2 stops · 0 changes",
+        "rush hour ─► Cairo clock",
+        "lang ─► EN ⇄ AR (full RTL)"
+      ],
+      "image": "assets/projects/khatak.jpg",
+      "imageAlt": "Khatak route board: Ain Helwan to Kit Kat, fare, stops and one line change",
+      "imagePosition": "center"
+    }
+  ],
+  "more": [
+    {
+      "title": "Hospital Management System",
+      "tag": "C++ · Qt6",
+      "line": "Led a 7-person team from Figma to a working desktop app: scheduling, records, billing.",
+      "url": "https://github.com/Zeyad-101/Hospital_System",
+      "label": "Source",
+      "image": "assets/projects/hospital-system.jpg",
+      "imageAlt": "Hospital system dashboard"
+    },
+    {
+      "title": "TrackWatch",
+      "tag": "ESP32",
+      "line": "Smartwatch prototype reading heart rate, temperature and motion, ±2 BPM against a clinical oximeter.",
+      "url": "https://github.com/Zeyad-101/TrackWatch-ESP32-Smart-Health-Monitoring-System",
+      "label": "Source",
+      "image": "assets/projects/trackwatch.jpg",
+      "imageAlt": "TrackWatch prototype showing live readings"
+    },
+    {
+      "title": "Kernelmem",
+      "tag": "C++17 · Qt",
+      "line": "Memory-management simulator: allocation fits, FIFO/LRU/Clock page replacement, garbage collection.",
+      "url": "https://github.com/Zeyad-101/Kernelmem",
+      "label": "Source",
+      "image": "assets/projects/kernelmem.jpg",
+      "imageAlt": "Kernelmem allocation tab with the memory bar"
+    },
+    {
+      "title": "Voice Changer",
+      "tag": "ESP32",
+      "line": "Hold a button, speak, play it back as a chipmunk, monster or robot. Pitch shifting on one ESP32.",
+      "url": "https://github.com/Zeyad-101/Voice-Changer",
+      "label": "Source",
+      "image": "assets/projects/voice-changer.jpg",
+      "imageAlt": "Voice Changer simulation: wiring diagram and TFT screen"
+    },
+    {
+      "title": "Gahez",
+      "tag": "LLM web app",
+      "line": "Role-specific interview practice with scored, specific feedback on every answer. 20+ users.",
+      "url": "https://gahez-zeta.vercel.app/",
+      "label": "Live",
+      "image": "assets/projects/gahez.jpg",
+      "imageAlt": "Gahez scoring an interview answer"
+    },
+    {
+      "title": "Touch The Stars",
+      "tag": "Three.js",
+      "line": "3D Solar System explorer with a GSAP camera fly-in to every planet.",
+      "url": "https://touch-the-stars-six.vercel.app/",
+      "label": "Live",
+      "image": "assets/projects/touch-the-stars.jpg",
+      "imageAlt": "Touch The Stars: close-up of Saturn with its stats panel"
+    }
+  ]
+}

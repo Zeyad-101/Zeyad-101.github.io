@@ -1,0 +1,27 @@
+[
+  {
+    "category": "Languages",
+    "primary": true,
+    "items": ["TypeScript", "JavaScript", "Python", "C++", "C", "SQL", "HTML/CSS"]
+  },
+  {
+    "category": "Frameworks & libraries",
+    "primary": false,
+    "items": ["React", "Next.js", "Node.js", "FastAPI", "Vite", "Tailwind CSS", "Three.js", "Qt6", "PySide6", "Unity"]
+  },
+  {
+    "category": "Databases & APIs",
+    "primary": false,
+    "items": ["PostgreSQL", "Supabase", "SQLite", "REST APIs", "OAuth", "Claude API", "OpenAI API", "Google Sheets API", "Telegram Bot API"]
+  },
+  {
+    "category": "Tooling",
+    "primary": false,
+    "items": ["Git", "GitHub", "Docker", "Linux", "Vercel", "CI/CD", "Vitest", "CMake", "Chrome MV3"]
+  },
+  {
+    "category": "Embedded & automation",
+    "primary": false,
+    "items": ["ESP32", "Arduino", "I2C", "OneWire", "n8n", "Power Automate"]
+  }
+]
