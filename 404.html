@@ -6,30 +6,26 @@
   <meta name="robots" content="noindex">
   <title>Page not found | Zeyad Waled</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Inter:wght@400;600;700;900&display=swap">
   <link rel="stylesheet" href="/style.css">
   <style>
-    .lost { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 2rem 1.25rem; }
-    .lost img { width: 120px; margin: 0 auto 2rem; transform: scaleX(-1); filter: drop-shadow(0 0 30px rgba(76,224,255,.25)); }
-    .lost h1 { font-size: clamp(2rem, 6vw, 3rem); font-weight: 900; letter-spacing: -.03em; margin-bottom: .75rem; }
-    .lost .lede { margin: 0 auto; }
-    .lost .hero-actions { justify-content: center; }
+    .lost { position: relative; --me: 150px; min-height: 100svh; display: flex; align-items: center; padding-bottom: calc(var(--me) + 6rem); }
+    .lost .prompt { margin-bottom: 1rem; }
+    .lost h1 { font-size: clamp(3.25rem, 9vw, 6rem); margin: 0 0 1rem; }
+    .lost img { position: absolute; right: 12%; bottom: var(--ground); width: auto; height: var(--me); margin-bottom: -3px; transform: scaleX(-1); image-rendering: auto; }
   </style>
 </head>
 <body>
-  <main class="lost">
-    <div>
-      <img src="/assets/avatar.png" alt="">
-      <span class="prompt">$ cd ./this-page<br>bash: cd: no such file or directory (404)</span>
-      <h1>This page doesn't exist.</h1>
-      <p class="lede">The link may be old or mistyped. Everything is on the main page.</p>
-      <div class="hero-actions">
+  <main class="hero lost">
+    <div class="container">
+      <p class="prompt">$ cd ./this-page<br>no such file or directory (404)</p>
+      <h1>Wrong rooftop</h1>
+      <p class="lede">This page doesn't exist. The link may be old or mistyped.</p>
+      <div class="actions">
         <a href="/" class="btn btn-primary">Go to the portfolio</a>
-        <a href="/#projects" class="btn btn-ghost">See projects</a>
+        <a href="/#projects" class="btn btn-ghost">View projects</a>
       </div>
     </div>
+    <img src="/assets/avatar.png" alt="" width="430" height="479">
   </main>
 </body>
 </html>
