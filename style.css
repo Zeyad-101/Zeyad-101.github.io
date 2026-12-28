@@ -38,7 +38,7 @@
    Base
    ========================================================================== */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); -webkit-text-size-adjust: 100%; }
+html { color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: var(--nav-h); -webkit-text-size-adjust: 100%; }
 body {
   background: var(--void);
   color: var(--text);
@@ -50,7 +50,7 @@ a { color: inherit; text-decoration: none; }
 ul { list-style: none; }
 img { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-a, button { touch-action: manipulation; }
+a, button { touch-action: manipulation; -webkit-tap-highlight-color: rgba(76, 224, 255, .25); }
 :focus-visible { outline: 3px solid var(--cyan); outline-offset: 5px; }
 
 .mono { font-family: var(--font-mono); }
@@ -64,7 +64,7 @@ a, button { touch-action: manipulation; }
 .skip-link:focus { top: .5rem; }
 
 h1, h2, h3 { font-family: var(--font-pixel); font-weight: 400; line-height: 1; text-wrap: balance; overflow-wrap: break-word; }
-h2 { font-size: clamp(2.75rem, 7vw, 5rem); margin-bottom: clamp(1rem, 3vw, 2.25rem); }
+h2 { font-size: clamp(min(2.75rem, 14vw), 7vw, 5rem); margin-bottom: clamp(1rem, 3vw, 2.25rem); }
 .prompt { display: block; font-family: var(--font-mono); font-size: .9375rem; color: var(--cyan); }
 .lede { font-size: clamp(1.0625rem, 1.5vw, 1.25rem); max-width: 35rem; text-wrap: pretty; }
 .sub-head { font-size: 2.25rem; margin: 2.5rem 0 .75rem; }
@@ -92,9 +92,9 @@ h2 { font-size: clamp(2.75rem, 7vw, 5rem); margin-bottom: clamp(1rem, 3vw, 2.25r
    Nav
    ========================================================================== */
 .nav { position: sticky; top: 0; z-index: 50; background: var(--void); }
-.nav-row { display: flex; align-items: center; justify-content: space-between; height: calc(var(--nav-h) - 3px); }
+.nav-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; min-height: calc(var(--nav-h) - 3px); }
 .nav-logo { display: flex; align-items: center; min-width: 44px; min-height: 44px; font-family: var(--font-pixel); font-size: 2rem; line-height: 1; }
-.nav-links { display: flex; margin-right: -.5rem; }
+.nav-links { display: flex; flex-wrap: wrap; margin-right: -.5rem; }
 .nav-links a { display: flex; align-items: center; min-height: 44px; padding-inline: .5rem; font-size: .875rem; color: var(--muted); }
 .nav-links a:hover, .nav-links a.active { color: var(--amber); }
 .wide-only { display: none !important; }
@@ -116,7 +116,7 @@ h2 { font-size: clamp(2.75rem, 7vw, 5rem); margin-bottom: clamp(1rem, 3vw, 2.25r
   background: url('assets/scene/skyline-phone.png') 50% 100% / calc(260 * var(--px)) auto repeat-x;
   image-rendering: pixelated;
 }
-.hero-in { position: relative; padding-top: 1.25rem; padding-bottom: calc(var(--me) + var(--ground) + 1rem); }
+.hero-in { position: relative; padding-top: 1.25rem; padding-bottom: calc(var(--ground) + max(var(--me) + 1rem, var(--me) * .62 + 4rem)); }
 .hero h1 { font-size: clamp(4rem, 21.5vw, 7rem); line-height: .85; margin: .5rem 0 .75rem; }
 .hero .open, .hero .now { text-wrap: balance; }
 .hero .open { margin-top: .75rem; color: var(--amber); font-weight: 600; }
@@ -152,7 +152,7 @@ h2 { font-size: clamp(2.75rem, 7vw, 5rem); margin-bottom: clamp(1rem, 3vw, 2.25r
   margin-bottom: clamp(1.4rem, 4vw, 3rem);
 }
 .ledge-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; height: 100%; }
-.ledge .term { margin-bottom: calc(var(--px) * 4); }
+.ledge .term { min-width: 0; overflow: hidden; margin-bottom: calc(var(--px) * 4); }
 @media (min-width: 900px) { .ledge { --me: 136px; } }
 
 .term {
@@ -290,12 +290,12 @@ h2 { font-size: clamp(2.75rem, 7vw, 5rem); margin-bottom: clamp(1rem, 3vw, 2.25r
 }
 .project:hover { --b: var(--edge); }
 /* contain, never cover: a screenshot of any shape is shown whole */
-.media { aspect-ratio: 16 / 10; background: var(--deep); }
-.media img { width: 100%; height: 100%; object-fit: contain; }
-.media pre { height: 100%; padding: 1rem; overflow: auto; font-family: var(--font-mono); font-size: .8125rem; line-height: 1.75; color: var(--cyan); }
+.media { position: relative; flex: none; aspect-ratio: 16 / 10; overflow: hidden; background: var(--deep); }
+.media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.media pre { position: absolute; inset: 0; padding: 1rem; overflow: auto; font-family: var(--font-mono); font-size: .8125rem; line-height: 1.75; color: var(--cyan); }
 .project-body { padding: 1.1rem 1.1rem 1.25rem; }
 .tag { font-family: var(--font-mono); font-size: .8125rem; color: var(--muted); }
-.project h3 { font-size: 2.75rem; margin: .2rem 0 .5rem; }
+.project h3 { font-size: min(2.75rem, 14vw); margin: .2rem 0 .5rem; }
 .points { display: grid; gap: .25rem; margin-top: .75rem; font-size: .9375rem; color: var(--muted); }
 .points li { position: relative; padding-left: 1.1rem; }
 .points li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; background: var(--amber); }
@@ -339,11 +339,12 @@ h2 { font-size: clamp(2.75rem, 7vw, 5rem); margin-bottom: clamp(1rem, 3vw, 2.25r
 /* ==========================================================================
    Experience & education
    ========================================================================== */
-.timeline { display: grid; gap: 2.25rem; }
+.timeline { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
 .job h3, .edu h3, .award h3 { font-size: 2rem; }
 .org { margin-top: .25rem; color: var(--muted); font-size: .9375rem; }
-.metrics { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: .5rem clamp(1rem, 4vw, 2.5rem); margin-top: .85rem; }
-.metric b { display: block; font-family: var(--font-pixel); font-weight: 400; font-size: clamp(1.75rem, 3vw, 2.125rem); line-height: 1; color: var(--amber); white-space: nowrap; }
+.metrics { display: flex; flex-wrap: wrap; gap: .5rem clamp(1rem, 4vw, 2.5rem); margin-top: .85rem; }
+.metric { max-width: max((100vw - 2 * var(--gutter) - 2.1rem) / 3, 5.2rem); } /* three in a row on any phone */
+.metric b { display: block; font-family: var(--font-pixel); font-weight: 400; font-size: clamp(1.5rem, 7.4vw, 2.125rem); line-height: 1; color: var(--amber); white-space: nowrap; }
 .metric span { display: block; font-size: .8125rem; line-height: 1.35; color: var(--muted); }
 .job ul { display: grid; gap: .35rem; margin-top: .75rem; max-width: 46rem; }
 .job li { position: relative; padding-left: 1.1rem; }
@@ -354,12 +355,13 @@ h2 { font-size: clamp(2.75rem, 7vw, 5rem); margin-bottom: clamp(1rem, 3vw, 2.25r
   .job { display: grid; grid-template-columns: 1fr 1.7fr; gap: 0 3rem; padding-top: 1.75rem; border-top: 2px solid var(--surface-2); }
   .job ul { margin-top: 0; }
   .metrics { margin-top: 1.1rem; gap: 1.25rem; }
+  .metric { max-width: 5.9rem; }
 }
 
 /* ==========================================================================
    Awards & skills
    ========================================================================== */
-.awards { display: grid; gap: 1.5rem; }
+.awards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
 .award p { margin-top: .35rem; max-width: 46rem; color: var(--muted); }
 .award .org { margin-top: .15rem; }
 .award.gold { padding: 1.1rem; margin-inline: 4px; background: var(--amber-dim); box-shadow: 0 -4px 0 var(--amber), 0 4px 0 var(--amber), -4px 0 0 var(--amber), 4px 0 0 var(--amber); }
@@ -381,7 +383,7 @@ h2 { font-size: clamp(2.75rem, 7vw, 5rem); margin-bottom: clamp(1rem, 3vw, 2.25r
    Contact & footer
    ========================================================================== */
 .contact h2 { margin-bottom: 1rem; }
-.email { display: inline-flex; align-items: center; min-height: 44px; margin-top: 1rem; font-family: var(--font-pixel); font-size: clamp(1.75rem, 8vw, 2.75rem); line-height: 1; color: var(--amber); }
+.email { display: inline-flex; align-items: center; min-height: 44px; margin-top: 1rem; font-family: var(--font-pixel); font-size: clamp(1.75rem, 8vw, 2.75rem); line-height: 1; color: var(--amber); overflow-wrap: anywhere; }
 .email:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .contact .actions { margin-top: .5rem; }
 .contact-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 1rem; }
