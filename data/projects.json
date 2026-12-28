@@ -153,14 +153,6 @@
       "image": "assets/projects/hospital-system.jpg"
     },
     {
-      "title": "TrackWatch",
-      "tag": "ESP32",
-      "line": "Smartwatch prototype for heart rate, temperature and motion, ±2 BPM against a clinical oximeter.",
-      "url": "https://github.com/Zeyad-101/TrackWatch-ESP32-Smart-Health-Monitoring-System",
-      "label": "Source",
-      "image": "assets/projects/trackwatch.jpg"
-    },
-    {
       "title": "Kernelmem",
       "tag": "C++17 · Qt",
       "line": "Memory simulator: allocation fits, FIFO/LRU/Clock page replacement, garbage collection.",
