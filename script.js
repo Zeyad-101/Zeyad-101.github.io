@@ -5,47 +5,19 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
    Pixel companion: one avatar that moves to the ledge you are reading.
    Each .perch in index.html names its pose; the poses are CSS (style.css).
    ------------------------------------------------------------------------- */
-const PLAY_MS = 4500; // he moves for this long after landing, then holds the pose
+const PLAY_MS = 4500; // everything he does on a ledge fits in this, then he holds still
 
-// Outline of the left arm (viewer's right) in the 430×479 sprite's pixels.
-const ARM = [
-  [248, 156], [268, 158], [281, 184], [286, 228], [288, 266], [286, 292],
-  [287, 336], [268, 340], [254, 332], [252, 296], [252, 262], [249, 222], [245, 186],
-];
-
-function rigSprite() {
-  const rig = document.getElementById('rig');
-  if (!rig) return;
+function loadAvatar(onReady) {
   const img = new Image();
   img.onload = () => {
-    const body = rig.querySelector('.rig-body').getContext('2d');
-    const arm = rig.querySelector('.rig-arm-canvas').getContext('2d');
-    const path = new Path2D();
-    ARM.forEach(([x, y], i) => (i ? path.lineTo(x, y) : path.moveTo(x, y)));
-    path.closePath();
-
-    body.drawImage(img, 0, 0);
-    body.globalCompositeOperation = 'destination-out';
-    body.fill(path);
-    // Keep a round shoulder on the body so the arm stays joined when it lifts.
-    const shoulder = new Path2D();
-    shoulder.arc(262, 174, 20, 0, Math.PI * 2);
-    body.globalCompositeOperation = 'source-over';
-    body.save();
-    body.clip(path); body.clip(shoulder);
-    body.drawImage(img, 0, 0);
-    body.restore();
-    // Outline the edge of the jacket where the arm was.
-    body.globalCompositeOperation = 'source-atop';
-    body.strokeStyle = '#11131C';
-    body.lineWidth = 5;
-    body.stroke(new Path2D('M247 194 L249 222 L252 262 L252 296'));
-
-    arm.save();
-    arm.clip(path);
-    arm.drawImage(img, 0, 0);
-    arm.restore();
+    const rig = document.getElementById('rig');
+    const draw = AVATAR.create(rig.querySelector('canvas'), img);
     rig.classList.add('ready');
+    onReady(p => {
+      const hand = draw(p);
+      rig.style.setProperty('--hand-x', hand.x + '%');
+      rig.style.setProperty('--hand-y', hand.y + '%');
+    });
   };
   img.src = 'assets/avatar.png';
 }
@@ -76,31 +48,93 @@ function initCompanion() {
   const me = document.getElementById('me');
   const perches = [...document.querySelectorAll('.perch')];
   if (!me) return;
-  rigSprite();
 
-  let current = null, poseTimer, restTimer;
+  let draw = null, current = null, frame = 0;
+  const joints = Object.fromEntries(AVATAR.JOINTS.map(name => [name, { at: 0, speed: 0 }]));
+  const show = extra => draw({
+    ...Object.fromEntries(AVATAR.JOINTS.map(name => [name, joints[name].at])),
+    lift: 0, breath: 0, blink: false, face: 1, ...extra,
+  });
+
+  // Pull every joint towards its target like a spring.
+  function follow(target, dt, stiffness, damping) {
+    for (const name of AVATAR.JOINTS) {
+      const j = joints[name];
+      j.speed += ((target[name] || 0) - j.at) * stiffness * dt - j.speed * damping * dt;
+      j.at += j.speed * dt;
+    }
+  }
+
+  // Walk in from the right edge of the screen, turn to face the reader, act.
+  function perform(pose, walkIn) {
+    cancelAnimationFrame(frame);
+    const action = AVATAR.ACTIONS[pose];
+    const distance = walkIn ? Math.max(0, document.documentElement.clientWidth - me.parentElement.getBoundingClientRect().left) : 0;
+    const scale = me.offsetHeight / AVATAR.SPRITE_HEIGHT;
+    const walkTime = distance ? Math.min(1.6, Math.max(.7, distance / (me.offsetHeight * 1.5))) : 0;
+    const total = PLAY_MS / 1000;
+    let start = null, before = 0, acting = false;
+
+    function tick(now) {
+      start ??= now;
+      const t = Math.min(total, (now - start) / 1000);
+      const acts = t - walkTime;
+      let target, extra = {};
+      if (acts < 0) {
+        const left = distance * (1 - t / walkTime);
+        me.style.transform = `translateX(${left}px)`;
+        target = AVATAR.walk((distance - left) / (AVATAR.STRIDE * scale) * Math.PI * 2);
+        extra.face = -1;
+      } else {
+        if (!acting) {
+          acting = true;
+          me.style.transform = '';
+          me.dataset.pose = pose;
+          me.classList.add('playing');
+        }
+        const on = 1 - AVATAR.ease((t - total + .9) / .6);
+        target = action(acts, on);
+        extra.lift = target.lift || 0;
+        extra.breath = .008 * on * Math.sin(acts * 3);
+        extra.blink = [.5, 2.2].some(at => acts > at && acts < at + .13);
+        if (walkIn) extra.face = -Math.cos(Math.PI * AVATAR.ease(acts / .22)) || .01;
+      }
+      for (let dt = Math.min(.05, t - before); dt > 1e-4; dt -= 1 / 240) {
+        follow(target, Math.min(dt, 1 / 240), ...(acts < 0 ? [900, 50] : [170, 19]));
+      }
+      before = t;
+      show(extra);
+      if (t < total) frame = requestAnimationFrame(tick);
+      else { hold(pose); me.classList.remove('playing'); }
+    }
+    frame = requestAnimationFrame(tick);
+  }
+
+  // The still pose: what reduced motion shows, and where every action ends.
+  function hold(pose) {
+    const target = AVATAR.ACTIONS[pose](PLAY_MS / 1000, 0);
+    for (const name of AVATAR.JOINTS) joints[name] = { at: target[name] || 0, speed: 0 };
+    show();
+  }
+
+  function arrive(walkIn) {
+    const pose = current.dataset.pose;
+    if (reduceMotion) { me.dataset.pose = pose; hold(pose); } else perform(pose, walkIn);
+  }
+
   function landOn(perch) {
     if (perch === current) return;
     const first = current === null;
     current = perch;
-    me.classList.remove('playing', 'landing');
     if (me.parentElement !== perch) perch.append(me);
-    clearTimeout(poseTimer); clearTimeout(restTimer);
-    if (reduceMotion) {
-      me.dataset.pose = perch.dataset.pose;
-    } else {
-      // Drop in with arms down, then swing into the pose once he has landed.
-      me.dataset.pose = 'idle';
-      void me.offsetWidth; // restart the animations
-      if (!first) me.classList.add('landing');
-      poseTimer = setTimeout(() => {
-        me.dataset.pose = perch.dataset.pose;
-        me.classList.add('playing');
-      }, first ? 250 : 480);
-      restTimer = setTimeout(() => me.classList.remove('playing', 'landing'), PLAY_MS);
-    }
+    me.classList.remove('playing');
+    me.style.transform = '';
+    me.dataset.pose = first ? perch.dataset.pose : 'idle';
+    if (draw) arrive(!first);
     typeTerm(perch.parentElement.querySelector('.term')); // only the hero has one
   }
+
+  loadAvatar(fn => { draw = fn; if (current) arrive(false); });
 
   const xp = document.getElementById('xp-fill');
   const navLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];

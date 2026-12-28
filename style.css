@@ -184,36 +184,26 @@ h2 { font-size: clamp(min(2.75rem, 14vw), 7vw, 5rem); margin-bottom: clamp(1rem,
 .perch { flex: none; width: calc(var(--me) * .62); height: var(--me); }
 .me { position: relative; width: 100%; height: 100%; }
 
-/* Rig: sprite + cut-out arm + props, all positioned in % of the 430×479 sprite.
-   He only fills the middle of the sprite, so the rig is wider than the perch. */
+/* The rig is the 430×479 sprite's box. avatar.js draws him on a larger canvas
+   around it, so raised arms and jumps have room, and reports where his hand is. */
 .rig {
-  --arm: 0deg;
   position: absolute; left: 50%; bottom: -2%;
   height: 100%; aspect-ratio: 430 / 479;
   transform: translateX(-47%);
-  transform-origin: 50% 100%;
 }
-.rig > canvas, .rig-fallback, .rig-arm { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; image-rendering: auto; }
-.rig canvas { display: none; }
+.rig-fallback { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.rig canvas { display: none; position: absolute; left: -16.279%; top: -27.14%; width: 132.558%; height: 131.315%; max-width: none; }
 .rig.ready canvas { display: block; }
 .rig.ready .rig-fallback { display: none; }
 
-.rig-arm {
-  transform-origin: 60.9% 36.3%; /* left shoulder */
-  transform: rotate(var(--arm));
-  transition: transform .4s cubic-bezier(.3, 1.45, .5, 1);
-}
-.rig-arm-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-
-/* Props held in the hand rotate with the arm, then counter-rotate to stay upright */
 .hand-prop {
-  position: absolute; left: 63%; top: 69%;
-  transform: translate(-50%, -50%) rotate(calc(var(--arm) * -1));
-  opacity: 0; transition: opacity .2s steps(2), transform .4s cubic-bezier(.3, 1.45, .5, 1);
+  position: absolute; left: var(--hand-x, 63%); top: var(--hand-y, 69%);
+  transform: translate(-50%, -50%);
+  opacity: 0; transition: opacity .2s;
 }
 .hand-prop svg { width: 100%; height: auto; display: block; }
 .prop-mug { width: 13%; }
-.prop-trophy { width: 17%; top: 64%; }
+.prop-trophy { width: 17%; transform: translate(-50%, -85%); }
 .prop-laptop {
   position: absolute; left: 22%; top: 49%; width: 48%;
   opacity: 0; transform: translateY(12%);
@@ -252,52 +242,28 @@ h2 { font-size: clamp(min(2.75rem, 14vw), 7vw, 5rem); margin-bottom: clamp(1rem,
         which script.js removes after a few seconds so he settles down. ---- */
 .me[data-pose="coding"] .prop-laptop { opacity: 1; transform: none; }
 .me[data-pose="coding"] .face-glow { opacity: 1; }
-.me[data-pose="coffee"] .rig { --arm: -42deg; }
 .me[data-pose="coffee"] .prop-mug { opacity: 1; }
-.me[data-pose="victory"] .rig { --arm: -168deg; }
 .me[data-pose="victory"] .prop-trophy, .me[data-pose="victory"] .fx-confetti { opacity: 1; }
-.me[data-pose="powerup"] .rig { --arm: -18deg; }
 .me[data-pose="powerup"] .fx-aura { opacity: 1; }
-.me[data-pose="wave"] .rig { --arm: -140deg; }
 .me[data-pose="wave"] .bubble { opacity: 1; }
 
-.me.playing[data-pose="idle"] .rig, .me.playing[data-pose="coding"] .rig, .me.playing[data-pose="coffee"] .rig, .me.playing[data-pose="wave"] .rig { animation: breathe 2s ease-in-out 2; }
 .me.playing[data-pose="coding"] .face-glow { animation: flicker 1.3s ease-in-out 3; }
 .me.playing[data-pose="coding"] .prop-laptop svg { animation: type .4s ease-in-out .3s 9; }
 .me.playing[data-pose="coffee"] .steam { animation: steam 1.3s ease-out 3; }
-.me.playing[data-pose="victory"] .rig { animation: jump .95s .35s 3; }
 .me.playing[data-pose="victory"] .fx-confetti { animation: confetti 1.3s linear 3; }
-.me.playing[data-pose="powerup"] .rig { animation: levitate 2s ease-in-out 2; }
 .me.playing[data-pose="powerup"] .fx-aura { animation: aura 1s ease-in-out 4; }
 .me.playing[data-pose="powerup"] .fx-xp { animation: xp 1.3s ease-out 3; }
-.me.playing[data-pose="wave"] .rig-arm { animation: wave .7s ease-in-out .45s 4; }
-.me.landing { transform-origin: 50% 100%; animation: land .5s; }
 
 @keyframes blink { 50% { opacity: 0; } } /* also used by admin/ */
-@keyframes breathe { 50% { transform: translateX(-47%) scaleY(1.018); } }
 @keyframes flicker { 50% { opacity: .65; } }
 @keyframes type { 50% { transform: translateY(1px); } }
 @keyframes steam { 0% { transform: translateY(1px); opacity: .9; } 100% { transform: translateY(-2px); opacity: .2; } }
-@keyframes jump { /* crouch, spring up, squash on landing */
-  0%, 100% { transform: translateX(-47%); animation-timing-function: ease-out; }
-  18% { transform: translateX(-47%) scale(1.05, .93); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  45% { transform: translateX(-47%) translateY(-13%) scale(.97, 1.03); animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
-  72% { transform: translateX(-47%) scale(1.06, .92); animation-timing-function: ease-out; }
-}
 @keyframes confetti {
   from { background-position: 6% 0%, 20% 14%, 40% 0%, 74% 8%, 94% 0%, 88% 22%, 10% 36%, 62% 0%; }
   to   { background-position: 8% 70%, 17% 88%, 43% 64%, 71% 80%, 96% 70%, 91% 96%, 7% 100%, 60% 62%; }
 }
-@keyframes levitate { 50% { transform: translateX(-47%) translateY(-8%); } }
 @keyframes aura { 50% { opacity: .55; } }
 @keyframes xp { from { transform: translateY(14px); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(-10px); opacity: 0; } }
-@keyframes wave { 50% { transform: rotate(-112deg); } }
-@keyframes land { /* fall, squash, settle */
-  0% { transform: translateY(-45%) scale(.96, 1.05); opacity: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  25% { opacity: 1; }
-  50% { transform: scale(1.09, .88); animation-timing-function: ease-out; }
-  75% { transform: scale(.98, 1.03); animation-timing-function: ease-in-out; }
-}
 
 /* ==========================================================================
    Projects
