@@ -99,7 +99,7 @@ function initCompanion() {
       }, first ? 250 : 480);
       restTimer = setTimeout(() => me.classList.remove('playing', 'landing'), PLAY_MS);
     }
-    typeTerm(perch.parentElement.querySelector('.term'));
+    typeTerm(perch.parentElement.querySelector('.term')); // only the hero has one
   }
 
   const xp = document.getElementById('xp-fill');
@@ -127,26 +127,47 @@ function initCompanion() {
    ------------------------------------------------------------------------- */
 const listItems = items => (items || []).map(i => `<li>${esc(i)}</li>`).join('');
 
+// Projects that show their own proof instead of a screenshot, by slug.
+const dots = (n, line) => `<i class="${line}"></i>`.repeat(n);
+const EXHIBITS = {
+  jobops: `<ul class="prs">${[
+    [502, 'WUZZUF scraper', '+1,867 −465'],
+    [501, 'Khamsat scraper', '+625'],
+    [512, 'Docs: list of extractors', '+2'],
+    [507, 'Docs: thanks section', '+8'],
+  ].map(([n, title, size]) => `<li><a href="https://github.com/DaKheera47/job-ops/pull/${n}" target="_blank" rel="noopener noreferrer"><b>Merged</b><span>${title}</span><small>#${n} · ${size}</small></a></li>`).join('')}</ul>`,
+  midan: `<div class="chat">
+    <p lang="ar" dir="rtl">بدور على شقة غرفتين في التجمع، آخري ١٠ مليون ومعايا مليون مقدم.</p>
+    <p class="reply" lang="ar" dir="rtl">أقصى قسط كام بالجنيه وشهري ولا كل ٣ شهور؟</p>
+    <p lang="ar" dir="rtl">٢٨٠ ألف كل ٣ شهور بالكتير.</p>
+    <div class="verdict"><span class="yes">Apartment A: EGP 4,375 under the limit</span><span class="no">Apartment B: EGP 35,000 over</span></div>
+  </div>`,
+  khatak: `<div class="route" role="img" aria-label="Example route: Ain Helwan to Kit Kat. Line 1 to Nasser, 18 stops, then Line 3, 3 stops. 15 pounds, 21 stops, 1 change.">
+    <div class="stops">${dots(18, 'l1')}<i class="swap"></i>${dots(3, 'l3')}</div>
+    <div class="names"><span>Ain Helwan</span><span>Nasser</span><span>Kit Kat</span></div>
+    <p>15 EGP, 21 stops, 1 change</p>
+  </div>`,
+};
+
 function projectMedia(p) {
-  if (p.image) return `<div class="media"><img src="${esc(p.image)}" alt="${esc(p.imageAlt || p.title)}" loading="lazy"></div>`;
-  if (p.terminal?.length) return `<div class="media"><pre>${p.terminal.map(esc).join('\n')}</pre></div>`;
+  if (EXHIBITS[p.slug]) return `<div class="exhibit">${EXHIBITS[p.slug]}</div>`;
+  if (p.image) return `<div class="exhibit media"><img src="${esc(p.image)}" alt="${esc(p.imageAlt || p.title)}" loading="lazy"></div>`;
+  if (p.terminal?.length) return `<div class="exhibit media"><pre>${p.terminal.map(esc).join('\n')}</pre></div>`;
   return '';
 }
 
 function renderProjects({ featured, more }) {
-  const list = document.getElementById('projects-list');
-  list.classList.toggle('thirds', featured.length > 1 && (featured.length - 1) % 3 === 0);
-  list.innerHTML = featured.map(p => `
-    <article class="project">
-      ${projectMedia(p)}
+  document.getElementById('projects-list').innerHTML = featured.map(p => `
+    <article class="project" data-slug="${esc(p.slug || '')}">
       <div class="project-body">
-        <p class="tag">${esc(p.tag)}</p>
         <h3>${esc(p.title)}</h3>
+        <p class="tag">${esc(p.tag)}</p>
         <p>${esc(p.description)}</p>
         ${p.highlights?.length ? `<ul class="points">${listItems(p.highlights)}</ul>` : ''}
-        ${p.stack?.length ? `<p class="stack">${p.stack.map(esc).join(' · ')}</p>` : ''}
+        ${p.stack?.length ? `<p class="stack">Built with ${esc(p.stack.length > 1 ? p.stack.slice(0, -1).join(', ') + ' and ' + p.stack.at(-1) : p.stack[0])}.</p>` : ''}
         <div class="links">${(p.links || []).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}<span class="sr-only"> for ${esc(p.title)}</span></a>`).join('')}</div>
       </div>
+      ${projectMedia(p)}
     </article>`).join('');
 
   document.getElementById('more-list').innerHTML = more.map(m => `

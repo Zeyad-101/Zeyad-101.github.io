@@ -2,14 +2,10 @@
   "featured": [
     {
       "slug": "jobops",
-      "tag": "Open source · TypeScript",
+      "tag": "Open source, TypeScript",
       "title": "JobOps",
-      "description": "I built the WUZZUF and Khamsat scrapers for JobOps, a self-hosted job-search platform with 900+ users and 4,300+ GitHub stars.",
-      "highlights": [
-        "4 merged pull requests",
-        "Unit-tested parsers, Docker build",
-        "#3 on GitHub Trending for TypeScript"
-      ],
+      "description": "JobOps is a self-hosted job-search platform with 900+ users and 4,300+ GitHub stars. It once hit #3 on GitHub Trending for TypeScript. I wrote the scrapers behind its two Egyptian sources, WUZZUF and Khamsat, with tests, and got them merged.",
+      "highlights": [],
       "stack": [
         "TypeScript",
         "Node.js",
@@ -18,11 +14,7 @@
       ],
       "links": [
         {
-          "label": "Merged PRs",
-          "url": "https://github.com/DaKheera47/job-ops/pulls?q=is%3Apr+author%3AZeyad-101+is%3Amerged"
-        },
-        {
-          "label": "Project",
+          "label": "See the project",
           "url": "https://github.com/DaKheera47/job-ops"
         }
       ],
@@ -38,13 +30,12 @@
     },
     {
       "slug": "midan",
-      "tag": "Backend · AI automation",
+      "tag": "Backend and AI automation",
       "title": "Midan",
-      "description": "Helps a New Cairo property consultant qualify buyers who write in Egyptian Arabic, English or a mix, and offer them viewings.",
+      "description": "People ask about apartments in Egyptian Arabic, English, or both in one message. Midan works out what a buyer can really pay before anyone offers them a viewing.",
       "highlights": [
-        "AI values checked against buyer's words",
-        "Database blocks double-booked slots",
-        "36 synthetic test cases, 0 false positives"
+        "The AI suggests numbers. Python checks each one against the buyer's own words.",
+        "Two buyers can never book the same slot; the database refuses the second."
       ],
       "stack": [
         "Python",
@@ -67,14 +58,10 @@
     },
     {
       "slug": "keypeer",
-      "tag": "Security · Browser extension",
+      "tag": "Browser extension",
       "title": "Keypeer",
-      "description": "A password manager that lives entirely in the browser. No server and no account: the vault is encrypted on your machine.",
-      "highlights": [
-        "AES-256-GCM, Argon2id key kept in memory",
-        "One-click autofill and save prompts",
-        "Unit-tested crypto and storage"
-      ],
+      "description": "A password manager with no server and no account. Every entry is encrypted with AES-256-GCM on your machine, and the key only ever lives in memory. It spots login forms and fills them in one click.",
+      "highlights": [],
       "stack": [
         "TypeScript",
         "React",
@@ -99,16 +86,10 @@
       "slug": "khatak",
       "tag": "Web app",
       "title": "Khatak",
-      "description": "A Cairo Metro route planner. Pick two stations and it finds the fastest route, the fare, the stops and the line changes.",
-      "highlights": [
-        "Shortest path across all 89 stations",
-        "English and Arabic, full right-to-left",
-        "Plain JavaScript, no build step"
-      ],
+      "description": "A friend got lost in the Cairo metro and asked me if there was an app for the stations. So I made one. Pick two of the 89 stations and it gives you the route, the fare and where to change, in Arabic or English.",
+      "highlights": [],
       "stack": [
-        "JavaScript",
-        "Graph search",
-        "i18n"
+        "plain JavaScript"
       ],
       "links": [
         {
