@@ -78,19 +78,25 @@ function initCompanion() {
   if (!me) return;
   rigSprite();
 
-  let current = null, restTimer;
+  let current = null, poseTimer, restTimer;
   function landOn(perch) {
     if (perch === current) return;
     const first = current === null;
     current = perch;
     me.classList.remove('playing', 'landing');
     if (me.parentElement !== perch) perch.append(me);
-    me.dataset.pose = perch.dataset.pose;
-    if (!reduceMotion) {
+    clearTimeout(poseTimer); clearTimeout(restTimer);
+    if (reduceMotion) {
+      me.dataset.pose = perch.dataset.pose;
+    } else {
+      // Drop in with arms down, then swing into the pose once he has landed.
+      me.dataset.pose = 'idle';
       void me.offsetWidth; // restart the animations
-      me.classList.add('playing');
       if (!first) me.classList.add('landing');
-      clearTimeout(restTimer);
+      poseTimer = setTimeout(() => {
+        me.dataset.pose = perch.dataset.pose;
+        me.classList.add('playing');
+      }, first ? 250 : 480);
       restTimer = setTimeout(() => me.classList.remove('playing', 'landing'), PLAY_MS);
     }
     typeTerm(perch.parentElement.querySelector('.term'));
