@@ -1,52 +1,18 @@
 {
   "featured": [
     {
-      "slug": "keypeer",
-      "tag": "Security · Browser extension",
-      "title": "Keypeer",
-      "description": "A password manager that lives entirely in the browser. No server, no account, no network calls: the vault is encrypted on your machine and the key never touches disk.",
-      "highlights": [
-        "AES-256-GCM per entry, key derived with Argon2id and held only in background-worker memory",
-        "Login-form detection for one-click autofill and save prompts",
-        "Idle auto-lock, encrypted export/import, Vitest unit tests for crypto and storage"
-      ],
-      "stack": [
-        "TypeScript",
-        "React",
-        "Vite",
-        "Web Crypto",
-        "Chrome MV3"
-      ],
-      "links": [
-        {
-          "label": "Source",
-          "url": "https://github.com/Zeyad-101/Keypeer"
-        }
-      ],
-      "terminal": [
-        "master password",
-        "  └─ Argon2id ─► 256-bit key (memory only)",
-        "entry ─► AES-256-GCM ─► chrome.storage.local",
-        "idle timeout ─► key wiped ─► vault locked"
-      ],
-      "image": "assets/projects/keypeer.jpg",
-      "imageAlt": "Keypeer popup: the unlock screen and the vault list with saved logins",
-      "imagePosition": "center"
-    },
-    {
       "slug": "jobops",
-      "tag": "Open source",
+      "tag": "Open source · TypeScript",
       "title": "JobOps",
-      "description": "Contributor to a self-hosted job-search platform with 800+ users that reached #3 on GitHub Trending for TypeScript.",
+      "description": "I built the WUZZUF and Khamsat scrapers for JobOps, a self-hosted job-search platform with 900+ users and 4,300+ GitHub stars.",
       "highlights": [
         "4 merged pull requests",
-        "Built the WUZZUF and Khamsat job-board extractors with unit-tested parsers",
-        "Wired both into the Docker build and the extractor health checks"
+        "Unit-tested parsers, Docker build",
+        "#3 on GitHub Trending for TypeScript"
       ],
       "stack": [
         "TypeScript",
         "Node.js",
-        "Cheerio",
         "Docker",
         "Vitest"
       ],
@@ -71,108 +37,76 @@
       "imageAlt": "JobOps orchestrator: ranked job matches with a fit assessment and tailored summary"
     },
     {
-      "slug": "planova",
-      "tag": "Desktop app",
-      "title": "Planova",
-      "description": "Project planning for student software teams: it splits the work by skill and workload, tracks who did what, and keeps handoffs from getting lost.",
+      "slug": "midan",
+      "tag": "Backend · AI automation",
+      "title": "Midan",
+      "description": "Helps a New Cairo property consultant qualify buyers who write in Egyptian Arabic, English or a mix, and offer them viewings.",
       "highlights": [
-        "Event-sourced: append-only JSON event files, with all state rebuilt from projections on start-up",
-        "Chaos Slicer assigns tasks by weighted skill match, workload levelling and priority",
-        "53 test suites; Qt 6 is the only dependency"
+        "AI values checked against buyer's words",
+        "Database blocks double-booked slots",
+        "36 synthetic test cases, 0 false positives"
       ],
       "stack": [
-        "C++17",
-        "Qt 6",
-        "CMake",
-        "Event sourcing"
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "n8n"
       ],
       "links": [
         {
-          "label": "Source",
-          "url": "https://github.com/Zeyad-101/planova"
-        }
-      ],
-      "image": "assets/projects/planova.jpg",
-      "imageAlt": "Planova overview: task status, sprint velocity, team contribution and handoff pins"
-    },
-    {
-      "slug": "git-pulse",
-      "tag": "Web app",
-      "title": "Git-Pulse",
-      "description": "Turns any GitHub profile into an RPG character sheet: level, class, rank tier, achievements and a repo-hygiene radar, plus an AI-written roast.",
-      "highlights": [
-        "Scoring logic written as pure, unit-tested functions over the GitHub REST API",
-        "LLM roast via Groq with a deterministic fallback when no key is set",
-        "Client-side PNG card export on canvas"
-      ],
-      "stack": [
-        "Next.js 16",
-        "React 19",
-        "TypeScript",
-        "Tailwind",
-        "Groq"
-      ],
-      "links": [
-        {
-          "label": "Live demo",
-          "url": "https://git-pulse-ruby.vercel.app/"
+          "label": "Watch demo",
+          "url": "https://github.com/Zeyad-101/new-cairo-viewing-desk/blob/main/docs/media/viewing.mp4"
         },
         {
           "label": "Source",
-          "url": "https://github.com/Zeyad-101/Git-Pulse"
+          "url": "https://github.com/Zeyad-101/new-cairo-viewing-desk"
         }
       ],
-      "terminal": [
-        "GET /users/:name/repos",
-        "  └─ analysis.ts ─► XP · class · rank",
-        "  └─ hygiene.ts  ─► licenses · READMEs",
-        "  └─ groq.ts     ─► roast (or fallback)",
-        "card.png exported client-side"
-      ],
-      "image": "assets/projects/git-pulse.jpg",
-      "imageAlt": "Git-Pulse character sheet for Zeyad-101: level, power level and repo stats",
-      "imagePosition": "center"
+      "image": "assets/projects/midan.jpg",
+      "imageAlt": "Midan consultant view: a buyer's Arabic messages beside a payment comparison of two apartments"
     },
     {
-      "slug": "bmo",
-      "tag": "Embedded · AI",
-      "title": "BMO AI Assistant",
-      "description": "A hand-built, cardboard-bodied voice assistant on an ESP32. Type a prompt and BMO answers out loud through GPT-4o and text-to-speech, with the reply on its OLED face.",
+      "slug": "keypeer",
+      "tag": "Security · Browser extension",
+      "title": "Keypeer",
+      "description": "A password manager that lives entirely in the browser. No server and no account: the vault is encrypted on your machine.",
       "highlights": [
-        "HTTPS calls to GPT-4o and OpenAI TTS straight from the ESP32 over Wi-Fi",
-        "Two sketches: the full build with the OLED, and an audio-only version for bring-up",
-        "Hand-painted body with BMO's face, D-pad and buttons; my most-starred repo"
+        "AES-256-GCM, Argon2id key kept in memory",
+        "One-click autofill and save prompts",
+        "Unit-tested crypto and storage"
       ],
       "stack": [
-        "C++",
-        "Arduino",
-        "ESP32",
-        "OpenAI API"
+        "TypeScript",
+        "React",
+        "Web Crypto"
       ],
       "links": [
         {
           "label": "Source",
-          "url": "https://github.com/Zeyad-101/BMO-AI-assistant"
+          "url": "https://github.com/Zeyad-101/Keypeer"
         }
       ],
-      "image": "assets/projects/bmo.jpg",
-      "imageAlt": "The cardboard BMO assistant on a desk, its OLED face glowing",
-      "imagePosition": "center 35%"
+      "terminal": [
+        "master password",
+        "  └─ Argon2id ─► 256-bit key (memory only)",
+        "entry ─► AES-256-GCM ─► chrome.storage.local",
+        "idle timeout ─► key wiped ─► vault locked"
+      ],
+      "image": "assets/projects/keypeer.jpg",
+      "imageAlt": "Keypeer popup: the unlock screen and the vault list with saved logins"
     },
     {
       "slug": "khatak",
       "tag": "Web app",
       "title": "Khatak",
-      "description": "A Cairo Metro route planner with 20+ users. Pick two stations and it finds the fastest route, estimates the fare, and counts the stops and line changes.",
+      "description": "A Cairo Metro route planner. Pick two stations and it finds the fastest route, the fare, the stops and the line changes.",
       "highlights": [
-        "Shortest-path search across all 89 stations, including Line 3's two branches at Kit Kat",
-        "Full English/Arabic toggle with a true right-to-left layout",
-        "Live rush-hour read on the Cairo clock; plain JavaScript, no build step"
+        "Shortest path across all 89 stations",
+        "English and Arabic, full right-to-left",
+        "Plain JavaScript, no build step"
       ],
       "stack": [
         "JavaScript",
-        "HTML",
-        "CSS",
         "Graph search",
         "i18n"
       ],
@@ -193,37 +127,65 @@
         "lang ─► EN ⇄ AR (full RTL)"
       ],
       "image": "assets/projects/khatak.jpg",
-      "imageAlt": "Khatak route board: Ain Helwan to Kit Kat, fare, stops and one line change",
-      "imagePosition": "center"
+      "imageAlt": "Khatak route board: Ain Helwan to Kit Kat, fare, stops and one line change"
     }
   ],
   "more": [
+    {
+      "title": "Planova",
+      "tag": "C++17 · Qt 6",
+      "line": "Event-sourced planner for student teams that assigns tasks by skill and workload. 53 test suites.",
+      "url": "https://github.com/Zeyad-101/planova",
+      "label": "Source",
+      "image": "assets/projects/planova.jpg"
+    },
+    {
+      "title": "Git-Pulse",
+      "tag": "Next.js · Groq",
+      "line": "Turns a GitHub profile into an RPG character sheet, with unit-tested scoring and an AI roast.",
+      "url": "https://git-pulse-ruby.vercel.app/",
+      "label": "Live",
+      "image": "assets/projects/git-pulse.jpg"
+    },
+    {
+      "title": "Gahez",
+      "tag": "LLM web app",
+      "line": "Role-specific interview practice with scored, specific feedback on every answer.",
+      "url": "https://gahez-zeta.vercel.app/",
+      "label": "Live",
+      "image": "assets/projects/gahez.jpg"
+    },
+    {
+      "title": "BMO AI Assistant",
+      "tag": "ESP32 · OpenAI",
+      "line": "Cardboard BMO on an ESP32 that answers out loud through GPT-4o, with its face on an OLED.",
+      "url": "https://github.com/Zeyad-101/BMO-AI-assistant",
+      "label": "Source",
+      "image": "assets/projects/bmo.jpg"
+    },
     {
       "title": "Hospital Management System",
       "tag": "C++ · Qt6",
       "line": "Led a 7-person team from Figma to a working desktop app: scheduling, records, billing.",
       "url": "https://github.com/Zeyad-101/Hospital_System",
       "label": "Source",
-      "image": "assets/projects/hospital-system.jpg",
-      "imageAlt": "Hospital system dashboard"
+      "image": "assets/projects/hospital-system.jpg"
     },
     {
       "title": "TrackWatch",
       "tag": "ESP32",
-      "line": "Smartwatch prototype reading heart rate, temperature and motion, ±2 BPM against a clinical oximeter.",
+      "line": "Smartwatch prototype for heart rate, temperature and motion, ±2 BPM against a clinical oximeter.",
       "url": "https://github.com/Zeyad-101/TrackWatch-ESP32-Smart-Health-Monitoring-System",
       "label": "Source",
-      "image": "assets/projects/trackwatch.jpg",
-      "imageAlt": "TrackWatch prototype showing live readings"
+      "image": "assets/projects/trackwatch.jpg"
     },
     {
       "title": "Kernelmem",
       "tag": "C++17 · Qt",
-      "line": "Memory-management simulator: allocation fits, FIFO/LRU/Clock page replacement, garbage collection.",
+      "line": "Memory simulator: allocation fits, FIFO/LRU/Clock page replacement, garbage collection.",
       "url": "https://github.com/Zeyad-101/Kernelmem",
       "label": "Source",
-      "image": "assets/projects/kernelmem.jpg",
-      "imageAlt": "Kernelmem allocation tab with the memory bar"
+      "image": "assets/projects/kernelmem.jpg"
     },
     {
       "title": "Voice Changer",
@@ -231,17 +193,7 @@
       "line": "Hold a button, speak, play it back as a chipmunk, monster or robot. Pitch shifting on one ESP32.",
       "url": "https://github.com/Zeyad-101/Voice-Changer",
       "label": "Source",
-      "image": "assets/projects/voice-changer.jpg",
-      "imageAlt": "Voice Changer simulation: wiring diagram and TFT screen"
-    },
-    {
-      "title": "Gahez",
-      "tag": "LLM web app",
-      "line": "Role-specific interview practice with scored, specific feedback on every answer. 20+ users.",
-      "url": "https://gahez-zeta.vercel.app/",
-      "label": "Live",
-      "image": "assets/projects/gahez.jpg",
-      "imageAlt": "Gahez scoring an interview answer"
+      "image": "assets/projects/voice-changer.jpg"
     },
     {
       "title": "Touch The Stars",
@@ -249,8 +201,7 @@
       "line": "3D Solar System explorer with a GSAP camera fly-in to every planet.",
       "url": "https://touch-the-stars-six.vercel.app/",
       "label": "Live",
-      "image": "assets/projects/touch-the-stars.jpg",
-      "imageAlt": "Touch The Stars: close-up of Saturn with its stats panel"
+      "image": "assets/projects/touch-the-stars.jpg"
     }
   ]
 }
