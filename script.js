@@ -5,7 +5,8 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
    Pixel companion: one avatar that moves to the ledge you are reading.
    Each .perch in index.html names its pose; the poses are CSS (style.css).
    ------------------------------------------------------------------------- */
-const PLAY_MS = 4500; // everything he does on a ledge fits in this, then he holds still
+const SPEED = 1.25; // how fast he acts; 1 is relaxed
+const PLAY_MS = 3800; // everything he does on a ledge fits in this, then he holds still
 
 function loadAvatar(onReady) {
   const img = new Image();
@@ -71,14 +72,14 @@ function initCompanion() {
     const action = AVATAR.ACTIONS[pose];
     const distance = walkIn ? Math.max(0, document.documentElement.clientWidth - me.parentElement.getBoundingClientRect().left) : 0;
     const scale = me.offsetHeight / AVATAR.SPRITE_HEIGHT;
-    const walkTime = distance ? Math.min(1.6, Math.max(.7, distance / (me.offsetHeight * 1.5))) : 0;
+    const walkTime = distance ? Math.min(1.3, Math.max(.55, distance / (me.offsetHeight * 1.9))) : 0;
     const total = PLAY_MS / 1000;
     let start = null, before = 0, acting = false;
 
     function tick(now) {
       start ??= now;
       const t = Math.min(total, (now - start) / 1000);
-      const acts = t - walkTime;
+      const acts = (t - walkTime) * SPEED;
       let target, extra = {};
       if (acts < 0) {
         const left = distance * (1 - t / walkTime);
@@ -100,7 +101,7 @@ function initCompanion() {
         if (walkIn) extra.face = -Math.cos(Math.PI * AVATAR.ease(acts / .22)) || .01;
       }
       for (let dt = Math.min(.05, t - before); dt > 1e-4; dt -= 1 / 240) {
-        follow(target, Math.min(dt, 1 / 240), ...(acts < 0 ? [900, 50] : [170, 19]));
+        follow(target, Math.min(dt, 1 / 240), ...(acts < 0 ? [900, 50] : [260, 23.5]));
       }
       before = t;
       show(extra);
