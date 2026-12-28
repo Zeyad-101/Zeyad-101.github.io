@@ -30,15 +30,14 @@ const SECTIONS = {
         blank: () => ({ slug: '', tag: '', title: 'New project', description: '', highlights: [], stack: [], links: [{ label: 'Source', url: 'https://github.com/Zeyad-101/' }] }),
         fields: [
           F.text('title', 'Title'),
-          F.text('tag', 'Tag', { hint: 'e.g. Web app, Embedded · AI' }),
-          F.area('description', 'Description'),
-          F.lines('highlights', 'Highlights', { hint: 'One per line.' }),
+          F.text('tag', 'Tag', { hint: 'e.g. Web app, Embedded · AI. The first project gets the wide card.' }),
+          F.area('description', 'Description', { hint: 'One or two sentences.' }),
+          F.lines('highlights', 'Highlights', { hint: 'One per line. Three short points (about 35 characters) fit best on phones.' }),
           F.lines('stack', 'Stack', { hint: 'One technology per line.', rows: 4 }),
           F.pairs('links', 'Links', [['label', 'Label', 'Live demo'], ['url', 'URL', 'https://…']]),
-          F.image('image', 'Screenshot', { hint: 'Optional. Without an image, the terminal lines below are shown instead.' }),
+          F.image('image', 'Screenshot', { hint: 'Shown whole, never cropped. 16:10 fills the card. Without an image, the terminal lines below are shown instead.' }),
           F.text('imageAlt', 'Image description', { optional: true, hint: 'For screen readers.' }),
-          F.text('imagePosition', 'Image focus', { optional: true, hint: 'Optional, e.g. "center 35%". Default is top.' }),
-          F.text('slug', 'Short name', { hint: 'Shown on the terminal card, e.g. keypeer.' }),
+          F.text('slug', 'Short name', { hint: 'Used to name uploaded screenshots, e.g. keypeer.' }),
           F.lines('terminal', 'Terminal lines', { optional: true, code: true, hint: 'Shown when there is no screenshot. Leading spaces are kept.' }),
         ],
       },
@@ -51,9 +50,8 @@ const SECTIONS = {
           F.text('tag', 'Tag'),
           F.area('line', 'One-line description', { rows: 2 }),
           F.text('url', 'Link'),
-          F.text('label', 'Link label', { hint: 'Source or Live' }),
-        F.image('image', 'Thumbnail', { optional: true }),
-        F.text('imageAlt', 'Image description', { optional: true, hint: 'For screen readers.' }),
+          F.text('label', 'Link type', { hint: 'Source or Live. Kept for your notes; the whole row is the link.' }),
+          F.image('image', 'Thumbnail', { optional: true, hint: 'Shown on tablets and computers. Phones show text only.' }),
         ],
       },
     ],
@@ -68,7 +66,7 @@ const SECTIONS = {
         F.text('role', 'Role'),
         F.text('dateRange', 'Dates', { hint: 'e.g. Aug 2026 – Sep 2026' }),
         F.text('org', 'Organisation · place', { wide: true }),
-        F.pairs('metrics', 'Big numbers', [['number', 'Number', '150+'], ['label', 'Label', 'interviews processed']], { hint: 'Optional. Shown in cyan above the bullets.' }),
+        F.pairs('metrics', 'Big numbers', [['number', 'Number', '150+'], ['label', 'Label', 'interviews processed']], { hint: 'Optional. Up to three, shown in amber. Keep each number short.' }),
         F.lines('bullets', 'Bullets', { hint: 'One per line.' }),
       ],
     }],
@@ -109,7 +107,7 @@ const SECTIONS = {
       blank: () => ({ category: 'New category', primary: false, items: [] }),
       fields: [
         F.text('category', 'Category'),
-        F.bool('primary', 'Solid cyan chips'),
+        F.bool('primary', 'Highlight this category'),
         F.lines('items', 'Items', { hint: 'One per line.', rows: 6 }),
       ],
     }],
@@ -446,7 +444,7 @@ async function shrinkImage(file) {
   const w = Math.min(1400, bmp.width), h = Math.round(bmp.height * (w / bmp.width));
   const c = Object.assign(document.createElement('canvas'), { width: w, height: h });
   const ctx = c.getContext('2d');
-  ctx.fillStyle = '#0A0B0D'; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#0C101C'; ctx.fillRect(0, 0, w, h);
   ctx.drawImage(bmp, 0, 0, w, h);
   return new Promise((res, rej) => c.toBlob(b => (b ? res(b) : rej(new Error('encode'))), 'image/jpeg', 0.85));
 }
