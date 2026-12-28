@@ -86,7 +86,7 @@
       "slug": "khatak",
       "tag": "Web app",
       "title": "Khatak",
-      "description": "A friend got lost in the Cairo metro and asked me if there was an app for the stations. So I made one. Pick two of the 89 stations and it gives you the route, the fare and where to change, in Arabic or English.",
+      "description": "A friend got lost in the Cairo metro and asked me if there was an app for the stations. So I made one. Pick two of the 84 stations and it gives you the route, the fare and where to change, in Arabic or English.",
       "highlights": [],
       "stack": [
         "plain JavaScript"
