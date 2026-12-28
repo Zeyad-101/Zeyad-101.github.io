@@ -2,27 +2,10 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 /* -------------------------------------------------------------------------
-   Reveal on scroll
+   Pixel companion: one avatar that moves to the ledge you are reading.
+   Each .perch in index.html names its pose; the poses are CSS (style.css).
    ------------------------------------------------------------------------- */
-const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); }
-  });
-}, { threshold: 0.12 });
-const observeReveals = root => root.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-/* -------------------------------------------------------------------------
-   Pixel companion
-   ------------------------------------------------------------------------- */
-const POSES = {
-  hello:   { pose: 'wave', label: 'HELLO', cmd: '$ ./hello.sh', out: "hi, I'm Zeyad" },
-  idle:    { label: 'IDLE',     cmd: '$ ./zeyad --status',     out: 'open to work · Cairo / remote' },
-  coding:  { label: 'CODING',   cmd: '$ git push origin main', out: 'shipping side projects…' },
-  coffee:  { label: 'ON SHIFT', cmd: '$ cat experience.log',   out: 'fuel: coffee · 3 roles' },
-  victory: { label: 'VICTORY',  cmd: '$ ./show-awards',        out: '★ national finalist' },
-  powerup: { label: 'POWER UP', cmd: '$ npm run skills',       out: '+1 LVL · stack loaded' },
-  wave:    { label: 'HELLO',    cmd: '$ ./contact --init',     out: 'say hi →' },
-};
+const PLAY_MS = 4500; // he moves for this long after landing, then holds the pose
 
 // Outline of the left arm (viewer's right) in the 430×479 sprite's pixels.
 const ARM = [
@@ -44,6 +27,19 @@ function rigSprite() {
     body.drawImage(img, 0, 0);
     body.globalCompositeOperation = 'destination-out';
     body.fill(path);
+    // Keep a round shoulder on the body so the arm stays joined when it lifts.
+    const shoulder = new Path2D();
+    shoulder.arc(262, 174, 20, 0, Math.PI * 2);
+    body.globalCompositeOperation = 'source-over';
+    body.save();
+    body.clip(path); body.clip(shoulder);
+    body.drawImage(img, 0, 0);
+    body.restore();
+    // Outline the edge of the jacket where the arm was.
+    body.globalCompositeOperation = 'source-atop';
+    body.strokeStyle = '#11131C';
+    body.lineWidth = 5;
+    body.stroke(new Path2D('M247 194 L249 222 L252 262 L252 296'));
 
     arm.save();
     arm.clip(path);
@@ -54,175 +50,144 @@ function rigSprite() {
   img.src = 'assets/avatar.png';
 }
 
-function initBuddy() {
-  const buddy = document.getElementById('buddy');
-  const slot = document.getElementById('buddy-slot');
-  const stage = document.getElementById('buddy-stage');
-  const rig = document.getElementById('rig');
-  const label = document.getElementById('pose-label');
-  const cmdEl = document.getElementById('term-cmd');
-  const outEl = document.getElementById('term-out');
-  const minBtn = document.getElementById('buddy-min');
-  const xp = document.getElementById('xp-fill');
-  if (!buddy) return;
+const wait = ms => new Promise(r => setTimeout(r, ms));
 
+// Types a ledge's terminal lines. They are decoration (aria-hidden in the page).
+let typingToken = 0;
+async function typeTerm(term) {
+  const cmd = term?.querySelector('.cmd'), out = term?.querySelector('.out');
+  if (!cmd || reduceMotion) return;
+  const token = ++typingToken;
+  await document.fonts.ready; // so the sign is measured in the right font
+  if (token !== typingToken) return;
+  const text = [term.dataset.cmd ??= cmd.textContent, term.dataset.out ??= out.textContent];
+  term.style.width = term.style.width || Math.ceil(term.getBoundingClientRect().width) + 'px';
+  cmd.textContent = '_'; out.textContent = '';
+  for (let i = 1; i <= text[0].length && token === typingToken; i++) {
+    cmd.textContent = text[0].slice(0, i) + '_';
+    await wait(30);
+  }
+  // Also runs when another ledge took over, so no line is left half typed.
+  cmd.textContent = text[0]; out.textContent = text[1];
+}
+
+function initCompanion() {
+  const me = document.getElementById('me');
+  const perches = [...document.querySelectorAll('.perch')];
+  if (!me) return;
   rigSprite();
 
-  let typingToken = 0;
-  async function type(cmd, out) {
-    const token = ++typingToken;
-    if (reduceMotion) { cmdEl.textContent = cmd; outEl.textContent = out; return; }
-    cmdEl.textContent = ''; outEl.textContent = '';
-    for (const ch of cmd) {
-      if (token !== typingToken) return;
-      cmdEl.textContent += ch;
-      await new Promise(r => setTimeout(r, 22 + Math.random() * 30));
-    }
-    await new Promise(r => setTimeout(r, 160));
-    if (token === typingToken) outEl.textContent = out;
-  }
-
-  let current = null;
-  function setPose(name) {
-    if (!POSES[name] || name === current) return;
-    current = name;
-    stage.dataset.pose = POSES[name].pose || name;
-    label.textContent = 'MODE: ' + POSES[name].label;
+  let current = null, restTimer;
+  function landOn(perch) {
+    if (perch === current) return;
+    const first = current === null;
+    current = perch;
+    me.classList.remove('playing', 'landing');
+    if (me.parentElement !== perch) perch.append(me);
+    me.dataset.pose = perch.dataset.pose;
     if (!reduceMotion) {
-      rig.classList.remove('hop'); stage.classList.remove('flash');
-      void rig.offsetWidth; // restart the animations
-      rig.classList.add('hop'); stage.classList.add('flash');
-      setTimeout(() => { rig.classList.remove('hop'); stage.classList.remove('flash'); }, 340);
+      void me.offsetWidth; // restart the animations
+      me.classList.add('playing');
+      if (!first) me.classList.add('landing');
+      clearTimeout(restTimer);
+      restTimer = setTimeout(() => me.classList.remove('playing', 'landing'), PLAY_MS);
     }
-    type(POSES[name].cmd, POSES[name].out);
+    typeTerm(perch.parentElement.querySelector('.term'));
   }
 
-  // Say hi on load, then settle into idle (unless the visitor already scrolled on).
-  setPose('hello');
-  let introDone = false;
-  setTimeout(() => { introDone = true; if (current === 'hello' && activeSection === 'about') setPose('idle'); }, 2200);
+  const xp = document.getElementById('xp-fill');
+  const navLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+  const sections = [...document.querySelectorAll('main > [id]')];
+  const last = (els, passed) => els.reduce((found, el) => (el.offsetParent !== null && passed(el.getBoundingClientRect()) ? el : found), els[0]);
 
-  // Which section is crossing the middle of the viewport decides the pose.
-  let activeSection = 'about';
-  const navLinks = [...document.querySelectorAll('.nav-links a')];
-  const sectionObserver = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      activeSection = e.target.id;
-      if (activeSection !== 'about' || introDone) setPose(e.target.dataset.pose);
-      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + activeSection));
-    });
-  }, { rootMargin: '-50% 0px -50% 0px' });
-  document.querySelectorAll('[data-pose]:not(.buddy-stage)').forEach(s => sectionObserver.observe(s));
-
-  // Dock to the corner once the hero card has scrolled away.
-  const dockObserver = new IntersectionObserver(([e]) => {
-    const scrolledPast = !e.isIntersecting && e.boundingClientRect.top < 0;
-    buddy.classList.toggle('docked', scrolledPast);
-    if (!scrolledPast) { buddy.classList.remove('minimized'); minBtn.setAttribute('aria-expanded', 'true'); }
-  }, { threshold: 0, rootMargin: '-35% 0px 0px 0px' });
-  dockObserver.observe(slot);
-
-  minBtn.addEventListener('click', () => {
-    const min = buddy.classList.toggle('minimized');
-    minBtn.setAttribute('aria-expanded', String(!min));
-    minBtn.textContent = min ? '+' : '–';
-    minBtn.setAttribute('aria-label', min ? 'Show avatar' : 'Minimize avatar');
-  });
-
-  // XP bar = how far down the page you are.
   let ticking = false;
-  const updateXp = () => {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    xp.style.width = (max > 0 ? Math.min(100, (scrollY / max) * 100) : 0) + '%';
+  function update() {
     ticking = false;
-  };
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(updateXp); } }, { passive: true });
-  updateXp();
+    const max = document.documentElement.scrollHeight - innerHeight;
+    xp.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+    landOn(last(perches, r => r.bottom < innerHeight * .85));
+    const active = '#' + last(sections, r => r.top < innerHeight * .5).id;
+    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === active));
+  }
+  const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  update();
 }
 
 /* -------------------------------------------------------------------------
    Content
    ------------------------------------------------------------------------- */
+const listItems = items => (items || []).map(i => `<li>${esc(i)}</li>`).join('');
+
 function projectMedia(p) {
-  if (p.image) {
-    const pos = p.imagePosition ? ` style="object-position:${esc(p.imagePosition)}"` : '';
-    return `<img src="${esc(p.image)}" alt="${esc(p.imageAlt || p.title)}" loading="lazy"${pos}>`;
-  }
-  const lines = (p.terminal || []).map((l, i) => `<span class="ln" style="--i:${i}">${esc(l)}</span>`).join('');
-  return `<div class="term-card"><div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>${esc(p.slug)}</span></div><pre>${lines}</pre></div>`;
+  if (p.image) return `<div class="media"><img src="${esc(p.image)}" alt="${esc(p.imageAlt || p.title)}" loading="lazy"></div>`;
+  if (p.terminal?.length) return `<div class="media"><pre>${p.terminal.map(esc).join('\n')}</pre></div>`;
+  return '';
 }
 
 function renderProjects({ featured, more }) {
   const list = document.getElementById('projects-list');
+  list.classList.toggle('thirds', featured.length > 1 && (featured.length - 1) % 3 === 0);
   list.innerHTML = featured.map(p => `
-    <article class="card project reveal">
-      <div>
-        <div class="project-meta"><span>${esc(p.tag)}</span></div>
+    <article class="project">
+      ${projectMedia(p)}
+      <div class="project-body">
+        <p class="tag">${esc(p.tag)}</p>
         <h3>${esc(p.title)}</h3>
         <p>${esc(p.description)}</p>
-        <ul class="highlights">${p.highlights.map(h => `<li>${esc(h)}</li>`).join('')}</ul>
-        <div class="stack">${p.stack.map(s => `<span class="chip">${esc(s)}</span>`).join('')}</div>
-        <div class="project-links">${(p.links || []).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} -&gt;</a>`).join('')}</div>
+        ${p.highlights?.length ? `<ul class="points">${listItems(p.highlights)}</ul>` : ''}
+        ${p.stack?.length ? `<p class="stack">${p.stack.map(esc).join(' · ')}</p>` : ''}
+        <div class="links">${(p.links || []).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}<span class="sr-only"> for ${esc(p.title)}</span></a>`).join('')}</div>
       </div>
-      <div class="media">${projectMedia(p)}</div>
     </article>`).join('');
-  observeReveals(list);
 
   document.getElementById('more-list').innerHTML = more.map(m => `
     <li><a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">
-      ${m.image ? `<div class="thumb"><img src="${esc(m.image)}" alt="${esc(m.imageAlt || m.title)}" loading="lazy"></div>` : ''}
-      <div class="row"><strong>${esc(m.title)}</strong><span class="tag">${esc(m.tag)}</span></div>
-      <p>${esc(m.line)}</p>
-      <span class="go">${esc(m.label)} -&gt;</span>
+      ${m.image ? `<img class="thumb" src="${esc(m.image)}" alt="" width="112" height="70" loading="lazy">` : ''}
+      <div>
+        <div class="row"><strong>${esc(m.title)}</strong><span class="tag">${esc(m.tag)}</span></div>
+        <p>${esc(m.line)}</p>
+      </div>
     </a></li>`).join('');
 }
 
 function renderExperience(jobs) {
-  const list = document.getElementById('experience-list');
-  list.innerHTML = jobs.map(j => `
-    <div class="job reveal">
-      <h3>${esc(j.role)}</h3>
-      <div class="org">${esc(j.org)} · ${esc(j.dateRange)}</div>
-      ${j.metrics.length ? `<div class="metrics">${j.metrics.map(m => `<div class="metric"><b>${esc(m.number)}</b><span>${esc(m.label)}</span></div>`).join('')}</div>` : ''}
-      <ul>${j.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
+  document.getElementById('experience-list').innerHTML = jobs.map(j => `
+    <div class="job">
+      <div>
+        <h3>${esc(j.role)}</h3>
+        <p class="org">${esc(j.org)}<br>${esc(j.dateRange)}</p>
+        ${j.metrics?.length ? `<div class="metrics">${j.metrics.map(m => `<div class="metric"><b>${esc(m.number)}</b><span>${esc(m.label)}</span></div>`).join('')}</div>` : ''}
+      </div>
+      <ul>${listItems(j.bullets)}</ul>
     </div>`).join('');
-  observeReveals(list);
 }
 
 function renderAchievements(items) {
-  const list = document.getElementById('achievements-list');
-  list.innerHTML = items.map(a => `
-    <div class="card award reveal ${a.highlighted ? 'gold' : ''}">
+  document.getElementById('achievements-list').innerHTML = items.map(a => `
+    <div class="award${a.highlighted ? ' gold' : ''}">
       <h3>${esc(a.title)}</h3>
-      ${a.meta ? `<div class="award-meta">${esc(a.meta)}</div>` : ''}
+      ${a.meta ? `<p class="org">${esc(a.meta)}</p>` : ''}
       <p>${esc(a.description)}</p>
     </div>`).join('');
-  observeReveals(list);
 }
 
 function renderEducation(items) {
-  const list = document.getElementById('education-list');
-  list.innerHTML = items.map(e => `
-    <div class="card edu reveal">
-      <div class="edu-head">
-        <h3>${esc(e.degree)}</h3>
-        <span class="edu-date">${esc(e.dateRange)}</span>
-      </div>
-      <div class="edu-school">${esc(e.school)}</div>
-      ${(e.details || []).length ? `<ul>${e.details.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}
+  document.getElementById('education-list').innerHTML = items.map(e => `
+    <div class="edu">
+      <h3>${esc(e.degree)}</h3>
+      <p class="org">${esc(e.school)}<br>${esc(e.dateRange)}</p>
+      ${e.details?.length ? `<ul>${listItems(e.details)}</ul>` : ''}
     </div>`).join('');
-  observeReveals(list);
 }
 
 function renderSkills(groups) {
-  const list = document.getElementById('skills-list');
-  list.innerHTML = groups.map(g => `
-    <div class="card skill-group reveal ${g.primary ? 'primary' : ''}">
-      <h3>${esc(g.category)}</h3>
-      <div class="stack">${g.items.map(i => `<span class="chip ${g.primary ? 'chip-solid' : ''}">${esc(i)}</span>`).join('')}</div>
+  document.getElementById('skills-list').innerHTML = groups.map(g => `
+    <div class="skill-group${g.primary ? ' primary' : ''}">
+      <dt>${esc(g.category)}</dt>
+      <dd>${(g.items || []).map(esc).join(', ')}</dd>
     </div>`).join('');
-  observeReveals(list);
 }
 
 // ?preview shows unsaved edits from the dashboard (admin/), stored in this browser only.
@@ -239,22 +204,26 @@ async function loadContent() {
   const get = f => draft?.[f]
     ? Promise.resolve(draft[f])
     : fetch(`data/${f}.json`).then(r => { if (!r.ok) throw new Error(f + ': ' + r.status); return r.json(); });
-  const tasks = [
-    get('projects').then(renderProjects),
-    get('experience').then(renderExperience),
-    get('education').then(renderEducation),
-    get('achievements').then(renderAchievements),
-    get('skills').then(renderSkills),
-  ];
-  (await Promise.allSettled(tasks)).forEach(r => r.status === 'rejected' && console.error('Could not load content:', r.reason));
+  const sections = {
+    projects: renderProjects, experience: renderExperience, education: renderEducation,
+    achievements: renderAchievements, skills: renderSkills,
+  };
+  await Promise.all(Object.entries(sections).map(async ([name, render]) => {
+    try {
+      render(await get(name));
+    } catch (e) {
+      console.error('Could not load content:', name, e);
+      document.getElementById(name + '-list').innerHTML =
+        '<div class="notice">This part didn\'t load. Refresh the page, or read the <a href="assets/Zeyad_Waled_CV.pdf">CV (PDF)</a>.</div>';
+    }
+  }));
 }
 
 /* -------------------------------------------------------------------------
    Boot
    ------------------------------------------------------------------------- */
 document.addEventListener('DOMContentLoaded', () => {
-  observeReveals(document);
-  initBuddy();
+  initCompanion();
   loadContent();
 
   // Type "sudo" anywhere on the page to open the dashboard.
@@ -265,14 +234,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (typed === 'sudo') location.href = 'admin/';
   });
 
+  const EMAIL = 'zeyadwaled001@gmail.com';
   const copyBtn = document.getElementById('btn-copy-email');
-  copyBtn?.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText('zeyadwaled001@gmail.com');
-      copyBtn.textContent = 'Copied';
-    } catch {
-      copyBtn.textContent = 'zeyadwaled001@gmail.com';
-    }
-    setTimeout(() => { copyBtn.textContent = 'Copy email'; }, 2000);
+  const copyStatus = document.getElementById('copy-status');
+  let copyTimer;
+  copyBtn.addEventListener('click', async () => {
+    let copied = true;
+    try { await navigator.clipboard.writeText(EMAIL); } catch { copied = false; }
+    copyBtn.textContent = copied ? 'Copied' : 'Copy failed';
+    copyStatus.textContent = copied ? 'Email address copied' : `Could not copy. The address is ${EMAIL}`;
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => { copyBtn.textContent = 'Copy email'; copyStatus.textContent = ''; }, 2500);
   });
 });
