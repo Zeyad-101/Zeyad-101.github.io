@@ -166,7 +166,7 @@ h2 { font-size: clamp(min(2.75rem, 14vw), 7vw, 5rem); margin-bottom: clamp(1rem,
 .section { padding-bottom: clamp(2rem, 7vw, 5.5rem); }
 
 /* His raised arm and confetti may pass the screen edge; never widen the page */
-.hero, .ledge { overflow-x: clip; }
+.hero, .section { overflow-x: clip; }
 
 /* ==========================================================================
    Pixel companion

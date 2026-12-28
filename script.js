@@ -61,7 +61,7 @@ async function typeTerm(term) {
   await document.fonts.ready; // so the sign is measured in the right font
   if (token !== typingToken) return;
   const text = [term.dataset.cmd ??= cmd.textContent, term.dataset.out ??= out.textContent];
-  term.style.width = term.style.width || Math.ceil(term.getBoundingClientRect().width) + 'px';
+  term.style.width = Math.ceil(term.getBoundingClientRect().width) + 'px'; // hold its size while typing
   cmd.textContent = '_'; out.textContent = '';
   for (let i = 1; i <= text[0].length && token === typingToken; i++) {
     cmd.textContent = text[0].slice(0, i) + '_';
@@ -69,6 +69,7 @@ async function typeTerm(term) {
   }
   // Also runs when another ledge took over, so no line is left half typed.
   cmd.textContent = text[0]; out.textContent = text[1];
+  term.style.width = '';
 }
 
 function initCompanion() {
