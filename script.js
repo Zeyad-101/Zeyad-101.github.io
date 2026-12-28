@@ -86,6 +86,10 @@ function initCompanion() {
         me.style.transform = `translateX(${left}px)`;
         target = AVATAR.walk((distance - left) / (AVATAR.STRIDE * scale) * Math.PI * 2);
         extra.face = -1;
+        if (pose === 'sit') { // the chair hangs from his trailing hand
+          extra.chair = AVATAR.CARRY;
+          target.armL = 14; target.elbowL = -10;
+        }
       } else {
         if (!acting) {
           acting = true;
@@ -96,6 +100,7 @@ function initCompanion() {
         const on = 1 - AVATAR.ease((t - total + .9) / .6);
         target = action(acts, on);
         extra.lift = target.lift || 0;
+        extra.chair = target.chair;
         extra.breath = .008 * on * Math.sin(acts * 3);
         extra.blink = [.5, 2.2].some(at => acts > at && acts < at + .13);
         if (walkIn) extra.face = -Math.cos(Math.PI * AVATAR.ease(acts / .22)) || .01;
@@ -115,7 +120,7 @@ function initCompanion() {
   function hold(pose) {
     const target = AVATAR.ACTIONS[pose](PLAY_MS / 1000, 0);
     for (const name of AVATAR.JOINTS) joints[name] = { at: target[name] || 0, speed: 0 };
-    show();
+    show({ chair: target.chair });
   }
 
   function arrive(walkIn) {

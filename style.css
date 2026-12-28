@@ -245,7 +245,8 @@ h2 { font-size: clamp(min(2.75rem, 14vw), 7vw, 5rem); margin-bottom: clamp(1rem,
 .me[data-pose="coffee"] .prop-mug { opacity: 1; }
 .me[data-pose="victory"] .prop-trophy, .me[data-pose="victory"] .fx-confetti { opacity: 1; }
 .me[data-pose="powerup"] .fx-aura { opacity: 1; }
-.me[data-pose="wave"] .bubble { opacity: 1; }
+.me[data-pose="wave"] .bubble, .me[data-pose="sit"] .bubble { opacity: 1; }
+.me[data-pose="sit"] .bubble { top: 14%; }
 
 .me.playing[data-pose="coding"] .face-glow { animation: flicker 1.3s ease-in-out 3; }
 .me.playing[data-pose="coding"] .prop-laptop svg { animation: type .4s ease-in-out .3s 9; }

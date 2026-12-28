@@ -117,6 +117,21 @@ const AVATAR = (() => {
     });
   }
 
+  // A wooden chair seen from the side, standing where he sits down.
+  // at: x moves it sideways, lift raises it off the roof.
+  function drawChair(c, { x, lift }) {
+    c.save();
+    c.translate(x, -lift);
+    const block = (left, top, wide, tall, colour) => {
+      c.fillStyle = INK; c.fillRect(left - 4, top - 4, wide + 8, tall + 8);
+      c.fillStyle = colour; c.fillRect(left, top, wide, tall);
+    };
+    block(152, 384, 10, 76, '#8A5A22'); block(238, 384, 10, 76, '#8A5A22'); // legs
+    block(146, 254, 12, 120, '#B9782F'); // back
+    block(146, 374, 108, 12, '#E0A24F'); // seat
+    c.restore();
+  }
+
   function create(canvas, img) {
     canvas.width = W + PAD_X * 2;
     canvas.height = H + PAD_TOP + PAD_BOTTOM;
@@ -135,16 +150,18 @@ const AVATAR = (() => {
     const legAngles = (hip, knee) => [hip, knee, -(hip + knee) * .85];
     const drop = (limb, angles) => endOf(limb, angles).y - endOf(limb, [0, 0, 0]).y;
 
-    // p: joint angles, plus lift (jump height), breath, blink and face (1 or -1).
+    // p: joint angles, plus lift (jump height), breath, blink, face (1 or -1) and chair.
     // Returns where his left hand is, so a prop can follow it.
     return p => {
       const left = legAngles(p.legL, p.kneeL), right = legAngles(p.legR, p.kneeR);
       const sink = -Math.max(drop(LIMBS.legL, left), drop(LIMBS.legR, right)); // keep the lower foot on the roof
       c.setTransform(1, 0, 0, 1, 0, 0);
       c.clearRect(0, 0, canvas.width, canvas.height);
-      c.translate(PAD_X + 205, PAD_TOP + sink - p.lift);
+      c.translate(PAD_X + 205, PAD_TOP);
       c.scale(p.face, 1);
       c.translate(-205, 0);
+      if (p.chair) drawChair(c, p.chair);
+      c.translate(0, sink - p.lift);
       c.drawImage(seat, 0, 0);
       drawLimb(c, LIMBS.legL, left);
       drawLimb(c, LIMBS.legR, right);
@@ -203,6 +220,19 @@ const AVATAR = (() => {
     },
   };
 
+  // The last ledge: he brings a chair, puts it down, sits, waves and rests.
+  const CARRY = { x: -66, lift: 26 };
+  ACTIONS.sit = (t, on) => {
+    const place = ease((t - .15) / .45), sit = ease((t - .6) / .55), hi = ease((t - 1.2) / .3) * on;
+    return {
+      legL: -80 * sit, kneeL: 80 * sit, legR: -76 * sit, kneeR: 78 * sit,
+      armL: 14 * (1 - place) - 12 * sit, elbowL: -10 - 34 * sit,
+      armR: -6 - 12 * sit - 92 * hi, elbowR: -10 - 14 * sit - 30 * hi + 24 * hi * wave(t, 1.7),
+      head: 5 * hi, lean: 13 * Math.sin(Math.PI * sit) - 3 * sit,
+      chair: { x: CARRY.x * (1 - place), lift: CARRY.lift * (1 - place) },
+    };
+  };
+
   // One full stride moves him about 300 image pixels, so the feet do not slide.
   const STRIDE = 300;
   function walk(phase) {
@@ -213,5 +243,5 @@ const AVATAR = (() => {
     };
   }
 
-  return { create, ACTIONS, JOINTS, walk, STRIDE, ease, SPRITE_HEIGHT: H };
+  return { create, ACTIONS, CARRY, JOINTS, walk, STRIDE, ease, SPRITE_HEIGHT: H };
 })();

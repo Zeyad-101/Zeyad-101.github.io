@@ -28,7 +28,7 @@ python3 -m http.server 8000
 
 The avatar stands in the hero, then moves to a rooftop ledge above each section as you scroll. He has
 his own space in the layout, so he never covers content. Each `.perch` in `index.html` names its pose
-in `data-pose` (`idle`, `coding`, `coffee`, `victory`, `powerup`, `wave`). He walks in from
+in `data-pose` (`idle`, `coding`, `coffee`, `victory`, `powerup`, `wave`, `sit`). He walks in from
 the right, acts for a few seconds, then holds still. With reduced motion he only changes pose.
 
 There is only one sprite (`assets/avatar.png`). `avatar.js` cuts it into head, torso, arms and legs,
