@@ -196,6 +196,15 @@ function projectMedia(p) {
   return '';
 }
 
+function projectLink(link, title) {
+  const label = `${esc(link.label)}<span class="sr-only"> for ${esc(title)}</span>`;
+  const href = esc(link.url);
+  if (/^assets\/.*\.pdf$/i.test(link.url)) {
+    return `<a class="btn btn-primary" href="${href}" download>${label}</a>`;
+  }
+  return `<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+}
+
 function renderProjects({ featured, more }) {
   document.getElementById('projects-list').innerHTML = featured.map(p => `
     <article class="project" data-slug="${esc(p.slug || '')}">
@@ -205,7 +214,7 @@ function renderProjects({ featured, more }) {
         <p>${esc(p.description)}</p>
         ${p.highlights?.length ? `<ul class="points">${listItems(p.highlights)}</ul>` : ''}
         ${p.stack?.length ? `<p class="stack">Built with ${esc(p.stack.length > 1 ? p.stack.slice(0, -1).join(', ') + ' and ' + p.stack.at(-1) : p.stack[0])}.</p>` : ''}
-        <div class="links">${(p.links || []).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}<span class="sr-only"> for ${esc(p.title)}</span></a>`).join('')}</div>
+        <div class="links">${(p.links || []).map(link => projectLink(link, p.title)).join('')}</div>
       </div>
       ${projectMedia(p)}
     </article>`).join('');

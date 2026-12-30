@@ -45,6 +45,10 @@
       ],
       "links": [
         {
+          "label": "Download Arabic guide (PDF)",
+          "url": "assets/projects/Midan-Egyptian-Arabic.pdf"
+        },
+        {
           "label": "Watch demo",
           "url": "https://github.com/Zeyad-101/new-cairo-viewing-desk/blob/main/docs/media/viewing.mp4"
         },

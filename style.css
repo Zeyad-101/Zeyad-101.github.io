@@ -279,8 +279,8 @@ h2 { font-size: clamp(min(2.75rem, 14vw), 7vw, 5rem); margin-bottom: clamp(1rem,
 .points li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; background: var(--amber); }
 .stack { margin-top: .75rem; font-size: .9375rem; color: var(--muted); }
 .links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: .4rem; }
-.links a { position: relative; display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; font-weight: 600; color: var(--cyan); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
-.links a:hover { color: var(--text); }
+.links a:not(.btn) { position: relative; display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; font-weight: 600; color: var(--cyan); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.links a:not(.btn):hover { color: var(--text); }
 
 /* contain, never cover: a screenshot of any shape is shown whole */
 .media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--deep); }
