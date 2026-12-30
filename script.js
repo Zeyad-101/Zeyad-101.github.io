@@ -196,13 +196,28 @@ function projectMedia(p) {
   return '';
 }
 
-function projectLink(link, title) {
-  const label = `${esc(link.label)}<span class="sr-only"> for ${esc(title)}</span>`;
-  const href = esc(link.url);
-  if (/^assets\/.*\.pdf$/i.test(link.url)) {
-    return `<a class="btn btn-primary" href="${href}" download>${label}</a>`;
+function projectLinks({ links = [], title }) {
+  const guides = [];
+  const external = [];
+  for (const link of links) {
+    const href = esc(link.url);
+    const label = esc(link.label);
+    if (/^assets\/.*\.pdf$/i.test(link.url)) {
+      guides.push(`<a href="${href}" class="btn guide-btn" download>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/>
+        </svg>
+        <span class="sr-only">Download ${esc(title)} guide (PDF) in </span><span lang="${esc(link.lang || 'en')}" dir="auto">${label}</span>
+      </a>`);
+    } else {
+      external.push(`<a href="${href}" target="_blank" rel="noopener noreferrer">${label}<span class="sr-only"> for ${esc(title)}</span></a>`);
+    }
   }
-  return `<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+  const downloads = guides.length ? `<div class="guides" role="group" aria-label="${esc(title)} PDF guides">
+    <p>Download guide (PDF)</p>
+    <div class="guide-buttons">${guides.join('')}</div>
+  </div>` : '';
+  return `${downloads}<div class="links">${external.join('')}</div>`;
 }
 
 function renderProjects({ featured, more }) {
@@ -214,7 +229,7 @@ function renderProjects({ featured, more }) {
         <p>${esc(p.description)}</p>
         ${p.highlights?.length ? `<ul class="points">${listItems(p.highlights)}</ul>` : ''}
         ${p.stack?.length ? `<p class="stack">Built with ${esc(p.stack.length > 1 ? p.stack.slice(0, -1).join(', ') + ' and ' + p.stack.at(-1) : p.stack[0])}.</p>` : ''}
-        <div class="links">${(p.links || []).map(link => projectLink(link, p.title)).join('')}</div>
+        ${projectLinks(p)}
       </div>
       ${projectMedia(p)}
     </article>`).join('');

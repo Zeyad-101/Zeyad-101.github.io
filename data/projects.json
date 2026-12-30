@@ -45,7 +45,13 @@
       ],
       "links": [
         {
-          "label": "Download Arabic guide (PDF)",
+          "label": "English",
+          "lang": "en",
+          "url": "assets/projects/Midan-Explained.pdf"
+        },
+        {
+          "label": "العربية",
+          "lang": "ar-EG",
           "url": "assets/projects/Midan-Egyptian-Arabic.pdf"
         },
         {
