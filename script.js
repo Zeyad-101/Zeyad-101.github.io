@@ -235,14 +235,28 @@ function renderProjects({ featured, more }) {
     </article>`).join('');
 
   document.getElementById('more-list').innerHTML = more.map(m => `
-    <li><a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">
-      ${m.image ? `<img class="thumb" src="${esc(m.image)}" alt="" width="112" height="70" loading="lazy">` : ''}
-      <div>
+    <li>
+      ${m.image ? `<button class="thumb" aria-label="Enlarge ${esc(m.title)} preview" aria-haspopup="dialog">
+        <img src="${esc(m.image)}" alt="" width="112" height="70" loading="lazy">
+      </button>` : ''}
+      <a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">
         <div class="row"><strong>${esc(m.title)}</strong><span class="tag">${esc(m.tag)}</span></div>
         <p>${esc(m.line)}</p>
         ${m.label ? `<span class="destination">${esc(m.label === 'Live' ? 'Try demo' : m.label === 'Source' ? 'View source' : m.label)}</span>` : ''}
-      </div>
-    </a></li>`).join('');
+      </a>
+    </li>`).join('');
+
+  const preview = document.getElementById('project-preview');
+  document.querySelectorAll('#more-list .thumb').forEach(button => {
+    button.addEventListener('click', () => {
+      const title = button.closest('li').querySelector('strong').textContent;
+      document.getElementById('preview-title').textContent = title;
+      const image = preview.querySelector('img');
+      image.alt = title + ' project preview';
+      image.src = button.querySelector('img').src;
+      preview.showModal();
+    });
+  });
 }
 
 function renderExperience(jobs) {

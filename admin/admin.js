@@ -51,7 +51,7 @@ const SECTIONS = {
           F.area('line', 'One-line description', { rows: 2 }),
           F.text('url', 'Link'),
           F.text('label', 'Link type', { hint: 'Source shows “View source” and Live shows “Try demo”. The whole row is the link.' }),
-          F.image('image', 'Thumbnail', { optional: true, hint: 'Shown on tablets and computers. Phones show text only.' }),
+          F.image('image', 'Thumbnail', { optional: true, hint: 'Visitors can enlarge this preview on any device.' }),
         ],
       },
     ],

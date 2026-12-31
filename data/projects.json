@@ -127,6 +127,7 @@
       "tag": "n8n · PostgreSQL",
       "line": "Try changing the size on a cash-on-delivery order. The old confirmation expires so the store can’t ship the wrong item.",
       "url": "https://zeyad-101.github.io/parcelcheck/demo/",
+      "image": "assets/projects/parcelcheck.png",
       "label": "Live"
     },
     {
@@ -134,6 +135,7 @@
       "tag": "FastAPI · n8n · React",
       "line": "Five workflows handle client intake through campaign reporting. Teams can retry a failed step without enrolling a contact twice.",
       "url": "https://github.com/Zeyad-101/agencyflow",
+      "image": "assets/projects/agencyflow.png",
       "label": "Source"
     },
     {
