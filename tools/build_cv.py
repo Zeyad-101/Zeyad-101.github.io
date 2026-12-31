@@ -1,12 +1,17 @@
-"""Run from the repository root with Python and ReportLab installed."""
+"""Build from the repo root with ReportLab. Optionally set CV_PHONE and CV_OUTPUT."""
+import os
+import re
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.utils import simpleSplit
 from reportlab.pdfbase.pdfmetrics import stringWidth
 
 width, height = A4
+phone = os.environ.get("CV_PHONE", "").strip()
+if phone and not re.fullmatch(r"[+][1-9][0-9]{7,14}", phone):
+    raise SystemExit("Set CV_PHONE to the international number, including + and country code.")
 left, right = 37, width - 37
-pdf = Canvas("assets/Zeyad_Waled_CV.pdf", pagesize=A4, invariant=True)
+pdf = Canvas(os.environ.get("CV_OUTPUT", "assets/Zeyad_Waled_CV.pdf"), pagesize=A4, invariant=True)
 pdf.setTitle("Zeyad Waled | Software Engineering and AI Automation")
 pdf.setAuthor("Zeyad Waled")
 ink, blue = "#172336", "#125677"
@@ -27,7 +32,7 @@ def write(text, x=left, size=10.6, bold=False, color=ink, link=None):
 
 def section(title):
     global y
-    y -= 24
+    y -= 22
     write(title, size=12, bold=True, color=blue)
     pdf.setStrokeColor("#A4BCC8")
     pdf.setLineWidth(0.65)
@@ -60,13 +65,17 @@ write("Zeyad Waled", size=23, bold=True)
 y -= 18
 write("Software Engineering and AI Automation", size=12, bold=True, color=blue)
 y -= 16
-x = write("Cairo, Egypt | ", size=9.3)
-for label in ["zeyadwaled001@gmail.com", "github.com/Zeyad-101",
-              "linkedin.com/in/zeyad-waled", "zeyad-101.github.io"]:
-    url = ("mailto:" if "@" in label else "https://") + label
-    x = write(label, x, 9.3, link=url)
-    if label != "zeyad-101.github.io":
-        x = write(" | ", x, 9.3)
+x = write("Cairo, Egypt   |   ", size=10)
+if phone:
+    x = write(phone, x, 10, link="tel:" + phone)
+    x = write("   |   ", x, 10)
+write("zeyadwaled001@gmail.com", x, 10, link="mailto:zeyadwaled001@gmail.com")
+y -= 14
+x = left
+for label in ["github.com/Zeyad-101", "linkedin.com/in/zeyad-waled", "zeyad-101.github.io"]:
+    if x != left:
+        x = write("   |   ", x, 10)
+    x = write(label, x, 10, link="https://" + label)
 
 section("Education")
 heading("B.Eng. in Software Engineering | Egyptian Chinese University, Cairo", "Expected Jun 2029")
@@ -85,25 +94,25 @@ line("Saved clients over three hours a week by connecting Lemlist and Google She
 
 section("Projects")
 heading("JobOps | TypeScript, Node.js, Cheerio, Vitest", "github.com/DaKheera47/job-ops/pull/502", "https://github.com/DaKheera47/job-ops/pull/502")
-line("Contributed 4 merged pull requests to an open-source job tracker, adding WUZZUF and Khamsat scrapers and 12 tests covering malformed listings, HTTP errors and cancellation.", True)
+line("Added WUZZUF and Khamsat scrapers and 12 tests in 4 merged pull requests. JobOps reports 800+ users and 4,000+ job searches across the platform.", True)
 heading("Midan | Python, FastAPI, PostgreSQL, n8n", "github.com/Zeyad-101/new-cairo-viewing-desk", "https://github.com/Zeyad-101/new-cairo-viewing-desk")
 line("Built a property booking service that validates AI-extracted budgets against Arabic and English messages and uses PostgreSQL transactions to prevent double bookings.", True)
 line("Tested 100 synthetic Egyptian Arabic conversations. Midan identified 26 of 34 qualified buyers with zero false positives and referred the other 8 qualified buyers to a consultant.", True)
 heading("Khatak | JavaScript, HTML, CSS", "khatak-two.vercel.app", "https://khatak-two.vercel.app/")
-line("Built an Arabic and English Cairo Metro planner using breadth-first search to minimize stops, then transfers. Tested route symmetry across all 3,486 station pairs in the 84-station network.", True)
+line("Built a bilingual Cairo Metro planner that shows riders fares and transfers across 84 stations. Used breadth-first search to minimize stops and tested all 3,486 station pairs in both directions.", True)
 heading("AgencyFlow | Python, FastAPI, PostgreSQL, n8n", "github.com/Zeyad-101/agencyflow", "https://github.com/Zeyad-101/agencyflow")
-line("Automated intake and campaign reporting with five workflows. Each of three local trials completed 620 n8n executions. Replaying the same events sent no duplicate reports in the simulation.", True)
+line("Built five workflows for client intake and campaign reporting. In three local simulations, each run completed 620 n8n executions. Replaying events produced no duplicate reports.", True)
 
 section("Technical Skills")
 line("Languages: TypeScript, JavaScript, Python, C++, C, SQL, HTML, CSS")
-line("Frameworks and databases: React, Next.js, Node.js, FastAPI, PostgreSQL, SQLite, Supabase")
+line("Frameworks and runtimes: React, Node.js, FastAPI, Next.js")
+line("Databases and platforms: PostgreSQL, SQLite, Supabase")
 line("Automation and APIs: n8n, Power Automate, REST APIs, OAuth, Claude API, Telegram Bot API")
 line("Developer tools: Git, Docker, Linux, CI/CD, Vitest, Vercel")
 
 section("Awards and Leadership")
 line("DIGITOPIA 2025 national finalist. Built a Unity VR application showcasing Egyptian antiquities.", True)
 line("Vice Head of HR, IEEE ECU Student Branch (2025-2026). Built a scoring system for 150+ interviews and trained 50+ members.", True)
-line("Participated in IEEEXtreme 20.0 and earned an ErrorCamp participation certificate in 2026.", True)
 section("Languages")
 line("Arabic (native), English (upper-intermediate, B2+)")
 print("Bottom margin in points:", round(y))

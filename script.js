@@ -363,7 +363,7 @@ async function loadContent() {
   }
   const get = f => draft?.[f]
     ? Promise.resolve(draft[f])
-    : fetch(`data/${f}.json?v=20261231b`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(f + ': ' + r.status); return r.json(); });
+    : fetch(`data/${f}.json?v=20261231c`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(f + ': ' + r.status); return r.json(); });
   const sections = {
     projects: renderProjects, experience: renderExperience, education: renderEducation,
     achievements: renderAchievements, skills: renderSkills,

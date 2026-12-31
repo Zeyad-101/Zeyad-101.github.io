@@ -4,7 +4,7 @@
       "slug": "jobops",
       "tag": "Open source, TypeScript",
       "title": "JobOps",
-      "description": "I added WUZZUF jobs and Khamsat freelance listings to an open-source job tracker. The two sites use different HTML layouts, so I wrote a parser for each and mapped both to the same job format.",
+      "description": "JobOps is an open-source job tracker. Its maintainers report 800+ users and 4,000+ searches across the platform. I added WUZZUF jobs and Khamsat freelance listings by converting two different HTML layouts into one job format.",
       "highlights": [
         "A broken listing gets skipped without dropping the rest of the page.",
         "The maintainers merged four pull requests, including 12 tests for parsing, request failures and cancellation."
@@ -17,7 +17,7 @@
       ],
       "links": [
         {
-          "label": "See the project",
+          "label": "Project and usage figures",
           "url": "https://github.com/DaKheera47/job-ops"
         }
       ],
