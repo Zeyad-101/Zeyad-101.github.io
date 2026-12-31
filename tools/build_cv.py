@@ -1,6 +1,7 @@
-"""Build from the repo root with ReportLab. Optionally set CV_PHONE and CV_OUTPUT."""
+"""Build the public CV by default. For a phone copy, set CV_PHONE and an external CV_OUTPUT."""
 import os
 import re
+from pathlib import Path
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.utils import simpleSplit
@@ -10,8 +11,12 @@ width, height = A4
 phone = os.environ.get("CV_PHONE", "").strip()
 if phone and not re.fullmatch(r"[+][1-9][0-9]{7,14}", phone):
     raise SystemExit("Set CV_PHONE to the international number, including + and country code.")
+repo = Path(__file__).resolve().parents[1]
+output = Path(os.environ.get("CV_OUTPUT", repo / "assets/Zeyad_Waled_CV.pdf")).resolve()
+if phone and output.is_relative_to(repo):
+    raise SystemExit("A CV with a phone number requires CV_OUTPUT outside the public repository.")
 left, right = 37, width - 37
-pdf = Canvas(os.environ.get("CV_OUTPUT", "assets/Zeyad_Waled_CV.pdf"), pagesize=A4, invariant=True)
+pdf = Canvas(str(output), pagesize=A4, invariant=True)
 pdf.setTitle("Zeyad Waled | Software Engineering and AI Automation")
 pdf.setAuthor("Zeyad Waled")
 ink, blue = "#172336", "#125677"
@@ -83,11 +88,11 @@ line("GPA 3.4/4.0 | Data Structures, Algorithms, Databases, Operating Systems, C
 
 section("Experience")
 heading("Software Operations Manager | NEO Medical Communications (part-time)", "Oct 2026 - Present")
-line("Built 26 self-hosted n8n workflows to consolidate leads from four sources and score them with the Claude API. Designed for 20-30 leads per day at an estimated $11 per month.", True)
+line("Built 26 self-hosted n8n workflows to collect leads from four sources and score them with the Claude API, targeting 20-30 leads per day at an estimated $11 per month.", True)
 line("Routed outreach through Telegram for human approval and logged leads in a Google Sheets CRM.", True)
 line("Scheduled AI reviews to flag drops in scoring quality for follow-up.", True)
 heading("Software Engineer Intern | SYNK", "Aug 2026 - Sep 2026")
-line("Built React features for a virtual events platform and ran manual and automated cross-device tests.", True)
+line("Built React features for a virtual events platform and ran manual and automated tests across devices.", True)
 heading("Software Automation Specialist | Spinners Creative Agency, Dubai (remote)", "Jul 2024 - Jul 2025")
 line("Cut onboarding time from 2 hours to 20 minutes by automating data validation and reporting in Python.", True)
 line("Saved clients over three hours a week by connecting Lemlist and Google Sheets through five n8n and Power Automate workflows.", True)
@@ -99,12 +104,12 @@ heading("Midan | Python, FastAPI, PostgreSQL, n8n", "github.com/Zeyad-101/new-ca
 line("Built a property booking service that validates AI-extracted budgets against Arabic and English messages and uses PostgreSQL transactions to prevent double bookings.", True)
 line("Tested 100 synthetic Egyptian Arabic conversations. Midan identified 26 of 34 qualified buyers with zero false positives and referred the other 8 qualified buyers to a consultant.", True)
 heading("Khatak | JavaScript, HTML, CSS", "khatak-two.vercel.app", "https://khatak-two.vercel.app/")
-line("Built a bilingual Cairo Metro planner that shows riders fares and transfers across 84 stations. Used breadth-first search to minimize stops and tested all 3,486 station pairs in both directions.", True)
+line("Built a Cairo Metro planner that shows fares and transfers in Arabic and English across 84 stations. Used breadth-first search to minimize stops and tested all 3,486 station pairs in both directions.", True)
 heading("AgencyFlow | Python, FastAPI, PostgreSQL, n8n", "github.com/Zeyad-101/agencyflow", "https://github.com/Zeyad-101/agencyflow")
-line("Built five workflows for client intake and campaign reporting. In three local simulations, each run completed 620 n8n executions. Replaying events produced no duplicate reports.", True)
+line("Automated client intake and campaign reporting with five workflows. Each of three local simulations completed 620 n8n executions, and replaying events produced no duplicate reports.", True)
 
 section("Technical Skills")
-line("Languages: TypeScript, JavaScript, Python, C++, C, SQL, HTML, CSS")
+line("Languages: TypeScript, Python, JavaScript, SQL, C++, C, HTML, CSS")
 line("Frameworks and runtimes: React, Node.js, FastAPI, Next.js")
 line("Databases and platforms: PostgreSQL, SQLite, Supabase")
 line("Automation and APIs: n8n, Power Automate, REST APIs, OAuth, Claude API, Telegram Bot API")
