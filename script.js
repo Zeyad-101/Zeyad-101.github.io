@@ -176,11 +176,25 @@ const EXHIBITS = {
     [512, 'Docs: list of extractors', '+2'],
     [507, 'Docs: thanks section', '+8'],
   ].map(([n, title, size]) => `<li><a href="https://github.com/DaKheera47/job-ops/pull/${n}" target="_blank" rel="noopener noreferrer"><b>Merged</b><span>${title}</span><small>#${n} · ${size}</small></a></li>`).join('')}</ul>`,
-  midan: `<div class="chat">
-    <p lang="ar" dir="rtl">بدور على شقة غرفتين في التجمع، آخري ١٠ مليون ومعايا مليون مقدم.</p>
-    <p class="reply" lang="ar" dir="rtl">أقصى قسط كام بالجنيه وشهري ولا كل ٣ شهور؟</p>
-    <p lang="ar" dir="rtl">٢٨٠ ألف كل ٣ شهور بالكتير.</p>
-    <div class="verdict"><span class="yes">Apartment A: EGP 4,375 under the limit</span><span class="no">Apartment B: EGP 35,000 over</span></div>
+  midan: `<div class="payment-demo">
+    <h4>Which apartment fits?</h4>
+    <p>Both cost EGP 9.8 million with EGP 980,000 down. Move the slider to change the buyer’s quarterly limit.</p>
+    <div class="budget-label">
+      <label for="quarter-limit">Quarterly limit</label>
+      <strong id="limit-value"></strong>
+    </div>
+    <input type="range" id="quarter-limit" min="250000" max="340000" step="1000" value="280000">
+    <div class="verdict" aria-live="polite" aria-atomic="true"></div>
+    <details>
+      <summary>Read the original example</summary>
+      <div class="chat">
+        <p lang="ar" dir="rtl">بدور على شقة غرفتين في التجمع، آخري ١٠ مليون ومعايا مليون مقدم.</p>
+        <p class="reply" lang="ar" dir="rtl">أقصى قسط كام بالجنيه وشهري ولا كل ٣ شهور؟</p>
+        <p lang="ar" dir="rtl">٢٨٠ ألف كل ٣ شهور بالكتير.</p>
+      </div>
+      <p>The buyer wants a two-bedroom apartment in New Cairo. They can pay EGP 1 million upfront and EGP 10 million in total. When asked about installments, they set a limit of EGP 280,000 per quarter.</p>
+      <button type="button">Restore the buyer’s limit</button>
+    </details>
   </div>`,
   khatak: `<div class="route" role="img" aria-label="Example route: Ain Helwan to Kit Kat. Line 1 to Nasser, 18 stops, then Line 3, 3 stops. 15 pounds, 21 stops, 1 change.">
     <div class="stops">${dots(18, 'l1')}<i class="swap"></i>${dots(3, 'l3')}</div>
@@ -188,6 +202,35 @@ const EXHIBITS = {
     <p>15 EGP, 21 stops, 1 change</p>
   </div>`,
 };
+
+// Midan example NC-104. Both plans divide the same balance into equal installments.
+function initPaymentDemo() {
+  const demo = document.querySelector('.payment-demo');
+  if (!demo) return;
+  const slider = demo.querySelector('input');
+  const money = amount => 'EGP ' + amount.toLocaleString('en-US');
+  function compare() {
+    const limit = slider.valueAsNumber;
+    demo.querySelector('#limit-value').textContent = money(limit);
+    slider.setAttribute('aria-valuetext', money(limit) + ' per quarter');
+    demo.querySelector('.verdict').innerHTML = [32, 28].map((quarters, i) => {
+      const installment = (9800000 - 980000) / quarters;
+      const gap = limit - installment;
+      const result = gap === 0 ? 'Exactly at limit' : money(Math.abs(gap)) + (gap > 0 ? ' under' : ' over');
+      return `<div class="plan">
+        <span>Apartment ${i === 0 ? 'A' : 'B'}<small>${quarters} × ${money(installment)}</small></span>
+        <strong class="${gap >= 0 ? 'yes' : 'no'}">${result}</strong>
+      </div>`;
+    }).join('');
+  }
+  slider.addEventListener('input', compare);
+  demo.querySelector('button').addEventListener('click', () => {
+    slider.value = slider.defaultValue;
+    compare();
+    slider.focus();
+  });
+  compare();
+}
 
 function projectMedia(p) {
   if (EXHIBITS[p.slug]) return `<div class="exhibit">${EXHIBITS[p.slug]}</div>`;
@@ -233,6 +276,7 @@ function renderProjects({ featured, more }) {
       </div>
       ${projectMedia(p)}
     </article>`).join('');
+  initPaymentDemo();
 
   // Keep repository links usable if project data is unavailable.
   document.querySelectorAll('a[data-project]').forEach(link => {
@@ -319,7 +363,7 @@ async function loadContent() {
   }
   const get = f => draft?.[f]
     ? Promise.resolve(draft[f])
-    : fetch(`data/${f}.json?v=20261231`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(f + ': ' + r.status); return r.json(); });
+    : fetch(`data/${f}.json?v=20261231b`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(f + ': ' + r.status); return r.json(); });
   const sections = {
     projects: renderProjects, experience: renderExperience, education: renderEducation,
     achievements: renderAchievements, skills: renderSkills,

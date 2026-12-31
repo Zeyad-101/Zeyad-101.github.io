@@ -4,8 +4,11 @@
       "slug": "jobops",
       "tag": "Open source, TypeScript",
       "title": "JobOps",
-      "description": "I added WUZZUF and Khamsat to JobOps so people can search Egyptian job listings and freelance gigs in one place. The maintainers merged four of my pull requests covering the two scrapers, tests and documentation.",
-      "highlights": [],
+      "description": "I added WUZZUF jobs and Khamsat freelance listings to an open-source job tracker. The two sites use different HTML layouts, so I wrote a parser for each and mapped both to the same job format.",
+      "highlights": [
+        "A broken listing gets skipped without dropping the rest of the page.",
+        "The maintainers merged four pull requests, including 12 tests for parsing, request failures and cancellation."
+      ],
       "stack": [
         "TypeScript",
         "Node.js",
@@ -32,10 +35,10 @@
       "slug": "midan",
       "tag": "Backend and AI automation",
       "title": "Midan",
-      "description": "I built Midan to help New Cairo property agents match buyers with apartments. It reads inquiries in Egyptian Arabic and English, even when buyers switch languages mid-message, and compares payment plans with their stated budgets.",
+      "description": "Two apartments cost the same, but only one fits the buyer’s quarterly budget. I built Midan to help New Cairo agents catch that difference before offering a viewing.",
       "highlights": [
-        "Python checks each amount the AI extracts against the original message.",
-        "PostgreSQL rejects a second booking for the same viewing slot."
+        "Python checks AI-extracted amounts against the buyer’s original Arabic or English messages.",
+        "In 100 simulated Egyptian Arabic conversations, Midan identified 26 of 34 qualified buyers with no false positives. It left the other eight for a consultant to review."
       ],
       "stack": [
         "Python",
@@ -57,6 +60,10 @@
         {
           "label": "Watch demo",
           "url": "https://github.com/Zeyad-101/new-cairo-viewing-desk/blob/main/docs/media/viewing.mp4"
+        },
+        {
+          "label": "Test results",
+          "url": "https://github.com/Zeyad-101/new-cairo-viewing-desk#how-well-does-it-work"
         },
         {
           "label": "Source",
@@ -96,15 +103,20 @@
       "slug": "khatak",
       "tag": "Web app",
       "title": "Khatak",
-      "description": "A friend got lost in the Cairo metro and asked me if there was an app for the stations. So I made one. Pick two of the 84 stations and it gives you the route, the fare and where to change, in Arabic or English.",
-      "highlights": [],
-      "stack": [
-        "plain JavaScript"
+      "description": "A friend got lost on the Cairo Metro, so I built a route planner in Arabic and English. Pick two of the 84 stations to see the stops, transfers and estimated fare.",
+      "highlights": [
+        "I used breadth-first search to find the fewest stops. When routes tie, Khatak picks the one with fewer transfers.",
+        "I tested all 3,486 station pairs in both directions to check that the stop and transfer counts match."
       ],
+      "stack": ["JavaScript"],
       "links": [
         {
           "label": "Live demo",
           "url": "https://khatak-two.vercel.app/"
+        },
+        {
+          "label": "Route tests",
+          "url": "https://github.com/Zeyad-101/Khatak/blob/main/tests/metro.test.js"
         },
         {
           "label": "Source",
@@ -133,7 +145,7 @@
     {
       "title": "AgencyFlow",
       "tag": "FastAPI · n8n · React",
-      "line": "Five workflows automate client intake and reporting. Replaying four weeks of simulated events sent no duplicates of the 12 reports.",
+      "line": "Five workflows handle client intake through reporting. Replaying four weeks of simulated activity delivered zero duplicate reports.",
       "url": "https://github.com/Zeyad-101/agencyflow",
       "image": "assets/projects/agencyflow.png",
       "label": "Source"

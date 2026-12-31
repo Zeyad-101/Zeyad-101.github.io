@@ -5,8 +5,8 @@
     "dateRange": "Oct 2026 – Present",
     "metrics": [
       { "number": "26", "label": "n8n workflows" },
-      { "number": "20–30", "label": "leads per day, by design" },
-      { "number": "~$11", "label": "running cost a month" }
+      { "number": "20–30", "label": "target leads per day" },
+      { "number": "~$11", "label": "estimated monthly cost" }
     ],
     "bullets": [
       "Built a self-hosted n8n system that collects leads from LinkedIn, job boards, news feeds and email alerts. It uses the Claude API to score leads and records them in Google Sheets.",
