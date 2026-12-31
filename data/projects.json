@@ -4,7 +4,7 @@
       "slug": "jobops",
       "tag": "Open source, TypeScript",
       "title": "JobOps",
-      "description": "I added WUZZUF and Khamsat to JobOps so people can search Egyptian job listings and freelance gigs in one place. I wrote both scrapers and their tests. The maintainers merged both contributions.",
+      "description": "I added WUZZUF and Khamsat to JobOps so people can search Egyptian job listings and freelance gigs in one place. The maintainers merged four of my pull requests covering the two scrapers, tests and documentation.",
       "highlights": [],
       "stack": [
         "TypeScript",
@@ -32,10 +32,10 @@
       "slug": "midan",
       "tag": "Backend and AI automation",
       "title": "Midan",
-      "description": "People ask about apartments in Egyptian Arabic, English, or both in one message. Midan works out what a buyer can really pay before anyone offers them a viewing.",
+      "description": "I built Midan to help New Cairo property agents match buyers with apartments. It reads inquiries in Egyptian Arabic and English, even when buyers switch languages mid-message, and compares payment plans with their stated budgets.",
       "highlights": [
-        "The AI suggests numbers. Python checks each one against the buyer's own words.",
-        "Two buyers can never book the same slot; the database refuses the second."
+        "Python checks each amount the AI extracts against the original message.",
+        "PostgreSQL rejects a second booking for the same viewing slot."
       ],
       "stack": [
         "Python",
@@ -122,6 +122,20 @@
     }
   ],
   "more": [
+    {
+      "title": "ParcelCheck",
+      "tag": "n8n · PostgreSQL",
+      "line": "Try changing the size on a cash-on-delivery order. The old confirmation expires so the store can’t ship the wrong item.",
+      "url": "https://zeyad-101.github.io/parcelcheck/demo/",
+      "label": "Live"
+    },
+    {
+      "title": "AgencyFlow",
+      "tag": "FastAPI · n8n · React",
+      "line": "Five workflows handle client intake through campaign reporting. Teams can retry a failed step without enrolling a contact twice.",
+      "url": "https://github.com/Zeyad-101/agencyflow",
+      "label": "Source"
+    },
     {
       "title": "Planova",
       "tag": "C++17 · Qt 6",

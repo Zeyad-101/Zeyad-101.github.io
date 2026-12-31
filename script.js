@@ -240,6 +240,7 @@ function renderProjects({ featured, more }) {
       <div>
         <div class="row"><strong>${esc(m.title)}</strong><span class="tag">${esc(m.tag)}</span></div>
         <p>${esc(m.line)}</p>
+        ${m.label ? `<span class="destination">${esc(m.label === 'Live' ? 'Try demo' : m.label === 'Source' ? 'View source' : m.label)}</span>` : ''}
       </div>
     </a></li>`).join('');
 }
