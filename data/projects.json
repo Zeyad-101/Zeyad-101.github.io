@@ -133,7 +133,7 @@
     {
       "title": "AgencyFlow",
       "tag": "FastAPI · n8n · React",
-      "line": "Five workflows handle client intake through campaign reporting. Teams can retry a failed step without enrolling a contact twice.",
+      "line": "Five workflows automate client intake and reporting. Replaying four weeks of simulated events sent no duplicates of the 12 reports.",
       "url": "https://github.com/Zeyad-101/agencyflow",
       "image": "assets/projects/agencyflow.png",
       "label": "Source"

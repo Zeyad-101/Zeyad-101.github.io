@@ -5,13 +5,13 @@
     "dateRange": "Oct 2026 – Present",
     "metrics": [
       { "number": "26", "label": "n8n workflows" },
-      { "number": "20–30", "label": "leads scored a day" },
+      { "number": "20–30", "label": "leads per day, by design" },
       { "number": "~$11", "label": "running cost a month" }
     ],
     "bullets": [
-      "Built the company's business-development agent on a self-hosted n8n server: workflows that collect leads from LinkedIn, job boards, news feeds and email alerts, then clean and score them with the Claude API.",
-      "Kept a person in the loop: nothing is sent until it is approved in Telegram.",
-      "Added a Google Sheets CRM that keeps every lead in one place, and a scheduled Claude auditor that flags drops in output quality and suggests fixes, backed by 100+ JavaScript test files."
+      "Built a self-hosted n8n system that collects leads from LinkedIn, job boards, news feeds and email alerts. It uses the Claude API to score leads and records them in Google Sheets.",
+      "Required approval in Telegram before sending any outreach.",
+      "Added a scheduled AI review to flag drops in output quality. The system includes over 100 JavaScript test files."
     ]
   },
   {

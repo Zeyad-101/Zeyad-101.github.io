@@ -222,7 +222,7 @@ function projectLinks({ links = [], title }) {
 
 function renderProjects({ featured, more }) {
   document.getElementById('projects-list').innerHTML = featured.map(p => `
-    <article class="project" data-slug="${esc(p.slug || '')}">
+    <article class="project" ${p.slug ? `id="project-${esc(p.slug)}"` : ''} data-slug="${esc(p.slug || '')}">
       <div class="project-body">
         <h3>${esc(p.title)}</h3>
         <p class="tag">${esc(p.tag)}</p>
@@ -233,6 +233,15 @@ function renderProjects({ featured, more }) {
       </div>
       ${projectMedia(p)}
     </article>`).join('');
+
+  // Keep repository links usable if project data is unavailable.
+  document.querySelectorAll('a[data-project]').forEach(link => {
+    const id = 'project-' + link.dataset.project;
+    if (document.getElementById(id)) link.href = '#' + id;
+  });
+  if (location.hash.startsWith('#project-')) {
+    document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+  }
 
   document.getElementById('more-list').innerHTML = more.map(m => `
     <li>
@@ -310,7 +319,7 @@ async function loadContent() {
   }
   const get = f => draft?.[f]
     ? Promise.resolve(draft[f])
-    : fetch(`data/${f}.json`).then(r => { if (!r.ok) throw new Error(f + ': ' + r.status); return r.json(); });
+    : fetch(`data/${f}.json?v=20261231`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(f + ': ' + r.status); return r.json(); });
   const sections = {
     projects: renderProjects, experience: renderExperience, education: renderEducation,
     achievements: renderAchievements, skills: renderSkills,
