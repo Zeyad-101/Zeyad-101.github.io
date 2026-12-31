@@ -69,7 +69,7 @@ h2 { font-size: clamp(min(2.75rem, 14vw), 7vw, 5rem); margin-bottom: clamp(1rem,
 .lede { font-size: clamp(1.0625rem, 1.5vw, 1.25rem); max-width: 35rem; text-wrap: pretty; }
 .sub-head { font-size: 2.25rem; margin: 2.5rem 0 .75rem; }
 .notice { max-width: 40rem; color: var(--muted); }
-.notice a, .more-foot a { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
+.notice a, .more-foot a, .hero .lede a, .challenge span { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
 
 /* Buttons: the four shadows draw a border with notched pixel corners */
 .btn {
@@ -340,6 +340,24 @@ h2 { font-size: clamp(min(2.75rem, 14vw), 7vw, 5rem); margin-bottom: clamp(1rem,
 .more-list p { color: var(--muted); font-size: .9375rem; line-height: 1.45; }
 .more-list .thumb { display: none; }
 .more-list a:hover strong { color: var(--cyan); }
+.challenge {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: .5rem 1rem;
+  margin-top: 2rem;
+  padding: 1.25rem 0;
+  border-block: 2px solid var(--edge);
+}
+.challenge svg { color: var(--amber); }
+.challenge h3 { font: 2rem/1 var(--font-pixel); }
+.challenge p { color: var(--muted); margin-top: .25rem; }
+.challenge span { grid-column: 2; overflow-wrap: anywhere; }
+.challenge:hover h3 { color: var(--amber); }
+@media (min-width: 48rem) {
+  .challenge { grid-template-columns: auto 1fr auto; }
+  .challenge span { grid-column: 3; }
+}
 .more-foot { margin-top: 1rem; color: var(--muted); }
 @media (min-width: 700px) {
   .more-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr)); gap: 0 2rem; }

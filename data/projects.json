@@ -4,7 +4,7 @@
       "slug": "jobops",
       "tag": "Open source, TypeScript",
       "title": "JobOps",
-      "description": "JobOps is a self-hosted job-search platform with 900+ users and 4,300+ GitHub stars. It once hit #3 on GitHub Trending for TypeScript. I wrote the scrapers behind its two Egyptian sources, WUZZUF and Khamsat, with tests, and got them merged.",
+      "description": "I added WUZZUF and Khamsat to JobOps so people can search Egyptian job listings and freelance gigs in one place. I wrote both scrapers and their tests. The maintainers merged both contributions.",
       "highlights": [],
       "stack": [
         "TypeScript",
