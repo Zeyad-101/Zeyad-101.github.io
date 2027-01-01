@@ -37,7 +37,7 @@ def write(text, x=left, size=10.6, bold=False, color=ink, link=None):
 
 def section(title):
     global y
-    y -= 22
+    y -= 20
     write(title, size=12, bold=True, color=blue)
     pdf.setStrokeColor("#A4BCC8")
     pdf.setLineWidth(0.65)
@@ -47,7 +47,7 @@ def section(title):
 
 def heading(text, detail="", url=None):
     global y
-    y -= 18
+    y -= 17
     end = write(text, size=10.6, bold=True)
     if detail:
         x = right - stringWidth(detail, "Helvetica", 9.7)
@@ -55,11 +55,11 @@ def heading(text, detail="", url=None):
         write(detail, x, 9.7, link=url)
 
 
-def line(text, bullet=False):
+def line(text, bullet=False, indent=False):
     global y
-    x = left + (11 if bullet else 0)
+    x = left + (11 if bullet or indent else 0)
     for i, part in enumerate(simpleSplit(text, "Helvetica", 10.6, right - x)):
-        y -= 14
+        y -= 13.4
         if bullet and not i:
             write("-  " + part)
         else:
@@ -83,43 +83,49 @@ for label in ["github.com/Zeyad-101", "linkedin.com/in/zeyad-waled", "zeyad-101.
     x = write(label, x, 10, link="https://" + label)
 
 section("Education")
-heading("B.Eng. in Software Engineering | Egyptian Chinese University, Cairo", "Expected Jun 2029")
-line("GPA 3.4/4.0 | Data Structures, Algorithms, Databases, Operating Systems, Computer Networks")
+heading("B.Eng. in Software Engineering | Egyptian Chinese University, Cairo", "Sep 2024 - Jun 2029 (expected)")
+line("GPA 3.4/4.0 | Data Structures, Algorithms, OOP, Databases, Operating Systems, Computer Networks")
+line("IEEEXtreme 20.0 ErrorCamp | IEEE ECU Student Branch | Certificate of Participation, 2026")
 
 section("Experience")
 heading("Software Operations Manager | NEO Medical Communications (part-time)", "Oct 2026 - Present")
-line("Built 26 self-hosted n8n workflows to collect leads from four sources and score them with the Claude API, targeting 20-30 leads per day at an estimated $11 per month.", True)
-line("Routed outreach through Telegram for human approval and logged leads in a Google Sheets CRM.", True)
-line("Scheduled AI reviews to flag drops in scoring quality for follow-up.", True)
+line("Built 26 self-hosted n8n workflows that collect leads from four sources and score them with the Claude API. Designed for 20-30 leads per day at an estimated $11 per month.", True)
+line("Logged leads in Google Sheets and required human approval in Telegram before sending outreach.", True)
 heading("Software Engineer Intern | SYNK", "Aug 2026 - Sep 2026")
 line("Built React features for a virtual events platform and ran manual and automated tests across devices.", True)
 heading("Software Automation Specialist | Spinners Creative Agency, Dubai (remote)", "Jul 2024 - Jul 2025")
 line("Cut onboarding time from 2 hours to 20 minutes by automating data validation and reporting in Python.", True)
-line("Saved clients over three hours a week by connecting Lemlist and Google Sheets through five n8n and Power Automate workflows.", True)
+line("Saved over 3 hours a week with five n8n and Power Automate workflows for Lemlist and Google Sheets.", True)
 
 section("Projects")
-heading("JobOps | TypeScript, Node.js, Cheerio, Vitest", "github.com/DaKheera47/job-ops/pull/502", "https://github.com/DaKheera47/job-ops/pull/502")
+heading("JobOps | TypeScript, Node.js, Cheerio, Vitest | May 2026", "github.com/DaKheera47/job-ops/pull/502", "https://github.com/DaKheera47/job-ops/pull/502")
 line("Added WUZZUF and Khamsat scrapers and 12 tests in 4 merged pull requests. JobOps reports 800+ users and 4,000+ job searches across the platform.", True)
-heading("Midan | Python, FastAPI, PostgreSQL, n8n", "github.com/Zeyad-101/new-cairo-viewing-desk", "https://github.com/Zeyad-101/new-cairo-viewing-desk")
-line("Built a property booking service that validates AI-extracted budgets against Arabic and English messages and uses PostgreSQL transactions to prevent double bookings.", True)
-line("Tested 100 synthetic Egyptian Arabic conversations. Midan identified 26 of 34 qualified buyers with zero false positives and referred the other 8 qualified buyers to a consultant.", True)
-heading("Khatak | JavaScript, HTML, CSS", "khatak-two.vercel.app", "https://khatak-two.vercel.app/")
+heading("Midan | Python, FastAPI, PostgreSQL, n8n | Dec 2026", "github.com/Zeyad-101/new-cairo-viewing-desk", "https://github.com/Zeyad-101/new-cairo-viewing-desk")
+line("Built a property viewing service that checks AI-extracted budgets against Arabic and English messages. Used PostgreSQL transactions to prevent double bookings.", True)
+line("Identified 26 of 34 qualified buyers with no false positives in 100 simulated Egyptian Arabic conversations.", True)
+heading("Khatak | JavaScript, HTML, CSS | Sep 2026 - Dec 2026", "khatak-two.vercel.app", "https://khatak-two.vercel.app/")
 line("Built a Cairo Metro planner that shows fares and transfers in Arabic and English across 84 stations. Used breadth-first search to minimize stops and tested all 3,486 station pairs in both directions.", True)
-heading("AgencyFlow | Python, FastAPI, PostgreSQL, n8n", "github.com/Zeyad-101/agencyflow", "https://github.com/Zeyad-101/agencyflow")
+heading("AgencyFlow | Python, FastAPI, PostgreSQL, n8n | Dec 2026", "github.com/Zeyad-101/agencyflow", "https://github.com/Zeyad-101/agencyflow")
 line("Automated client intake and campaign reporting with five workflows. Each of three local simulations completed 620 n8n executions, and replaying events produced no duplicate reports.", True)
 
 section("Technical Skills")
-line("Languages: TypeScript, Python, JavaScript, SQL, C++, C, HTML, CSS")
+line("Programming: Python, TypeScript, JavaScript, SQL, C++, C, HTML, CSS")
 line("Frameworks and runtimes: React, Node.js, FastAPI, Next.js")
 line("Databases and platforms: PostgreSQL, SQLite, Supabase")
 line("Automation and APIs: n8n, Power Automate, REST APIs, OAuth, Claude API, Telegram Bot API")
 line("Developer tools: Git, Docker, Linux, CI/CD, Vitest, Vercel")
 
-section("Awards and Leadership")
-line("DIGITOPIA 2025 national finalist. Built a Unity VR application showcasing Egyptian antiquities.", True)
-line("Vice Head of HR, IEEE ECU Student Branch (2025-2026). Built a scoring system for 150+ interviews and trained 50+ members.", True)
+section("Awards and Volunteering")
+line("DIGITOPIA 2025 | National Finalist, Nov 2025. Built a Unity VR app for exploring Egyptian antiquities.", True)
+heading("IEEE ECU Student Branch")
+line("Technical Member (Oct 2026 - Present) | Technical coursework and competitions", True)
+line("Vice Head of HR (Sep 2025 - Sep 2026) | Head of the Season (2025-2026)", True)
+line("Built a Google Sheets scoring system for 150+ interviews and trained 50+ committee members.", indent=True)
+line("Human Resources Specialist (Apr 2025 - Sep 2025) | Member of the Season (2024-2025)", True)
+heading("Technical Instructor | ICPC ECU Community", "Oct 2026 - Present")
+line("Prepare training materials, solve competitive programming problems and lead beginner sessions.", True)
 section("Languages")
-line("Arabic (native), English (upper-intermediate, B2+)")
+line("Arabic (native) | English (full professional proficiency)")
 print("Bottom margin in points:", round(y))
 assert y >= 30
 pdf.save()

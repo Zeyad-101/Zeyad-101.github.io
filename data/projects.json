@@ -2,7 +2,7 @@
   "featured": [
     {
       "slug": "jobops",
-      "tag": "Open source, TypeScript",
+      "tag": "Open source, TypeScript · May 2026",
       "title": "JobOps",
       "description": "JobOps is an open-source job tracker. Its maintainers report 800+ users and 4,000+ searches across the platform. I added WUZZUF jobs and Khamsat freelance listings by converting two different HTML layouts into one job format.",
       "highlights": [
@@ -33,7 +33,7 @@
     },
     {
       "slug": "midan",
-      "tag": "Backend and AI automation",
+      "tag": "Backend and AI automation · Dec 2026",
       "title": "Midan",
       "description": "Two apartments cost the same, but only one fits the buyer’s quarterly budget. I built Midan to help New Cairo agents catch that difference before offering a viewing.",
       "highlights": [
@@ -58,8 +58,8 @@
           "url": "assets/projects/Midan-Egyptian-Arabic.pdf"
         },
         {
-          "label": "Watch demo",
-          "url": "https://github.com/Zeyad-101/new-cairo-viewing-desk/blob/main/docs/media/viewing.mp4"
+          "label": "Download demo (MP4, 7 MB)",
+          "url": "https://raw.githubusercontent.com/Zeyad-101/new-cairo-viewing-desk/main/docs/media/viewing.mp4"
         },
         {
           "label": "Test results",
@@ -75,7 +75,7 @@
     },
     {
       "slug": "keypeer",
-      "tag": "Browser extension",
+      "tag": "Browser extension · Sep 2026",
       "title": "Keypeer",
       "description": "A password manager with no server and no account. Every entry is encrypted with AES-256-GCM on your machine, and the key only ever lives in memory. It spots login forms and fills them in one click.",
       "highlights": [],
@@ -101,7 +101,7 @@
     },
     {
       "slug": "khatak",
-      "tag": "Web app",
+      "tag": "Web app · Sep 2026 – Dec 2026",
       "title": "Khatak",
       "description": "A friend got lost on the Cairo Metro, so I built a route planner in Arabic and English. Pick two of the 84 stations to see the stops, transfers and estimated fare.",
       "highlights": [
@@ -144,8 +144,8 @@
     },
     {
       "title": "AgencyFlow",
-      "tag": "FastAPI · n8n · React",
-      "line": "Five workflows handle client intake through reporting. Replaying four weeks of simulated activity delivered zero duplicate reports.",
+      "tag": "FastAPI · n8n · React · Dec 2026",
+      "line": "Five workflows handle client intake through reporting. Each of three local trials completed 620 n8n executions over four simulated weeks. Replaying events produced no duplicate reports.",
       "url": "https://github.com/Zeyad-101/agencyflow",
       "image": "assets/projects/agencyflow.png",
       "label": "Source"
@@ -160,7 +160,7 @@
     },
     {
       "title": "Git-Pulse",
-      "tag": "Next.js · Groq",
+      "tag": "Next.js · Groq · Sep 2026",
       "line": "Turns a GitHub profile into an RPG character sheet, with unit-tested scoring and an AI roast.",
       "url": "https://git-pulse-ruby.vercel.app/",
       "label": "Live",
@@ -168,8 +168,8 @@
     },
     {
       "title": "Gahez",
-      "tag": "LLM web app",
-      "line": "Role-specific interview practice with scored, specific feedback on every answer.",
+      "tag": "LLM web app · Aug 2026 – Sep 2026",
+      "line": "Practice five interview questions tailored to your target role and get feedback on each answer.",
       "url": "https://gahez-zeta.vercel.app/",
       "label": "Live",
       "image": "assets/projects/gahez.jpg"
@@ -184,8 +184,8 @@
     },
     {
       "title": "Hospital Management System",
-      "tag": "C++ · Qt6",
-      "line": "Led a 7-person team from Figma to a working desktop app: scheduling, records, billing.",
+      "tag": "C++ · Qt 6 · Apr 2026 – May 2026",
+      "line": "I led a seven-person team that built a desktop app for registration, medical records, scheduling and billing.",
       "url": "https://github.com/Zeyad-101/Hospital_System",
       "label": "Source",
       "image": "assets/projects/hospital-system.jpg"

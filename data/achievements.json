@@ -1,26 +1,48 @@
 [
   {
-    "title": "National Finalist, DIGITOPIA 2025",
-    "meta": "Ministry of Communications, Egypt · Nov 2025",
-    "description": "Built a Unity VR app that digitizes Egyptian antiquities and reached the national finals out of 25,000+ applicants.",
+    "title": "DIGITOPIA 2025 National Finalist",
+    "meta": "Ministry of Communications and Information Technology, Egypt · Nov 2025",
+    "description": "I reached the national finals with a Unity VR app that lets people explore Egyptian antiquities. The competition drew more than 25,000 applicants.",
     "highlighted": true
   },
   {
-    "title": "Vice Head of HR, IEEE ECU Student Branch",
-    "meta": "Jun 2025 – Oct 2026",
-    "description": "Built a Google Sheets scoring system for 150+ candidate interviews and trained 50+ members. Named Head of the Season 2025/26 and Member of the Season 2024/25.",
-    "highlighted": false
+    "title": "IEEE ECU Student Branch",
+    "meta": "Head of the Season (2025–2026) · Member of the Season (2024–2025)",
+    "description": "The branch recognized my work first as an HR volunteer and then as Vice Head of HR, where I trained members to evaluate candidates consistently.",
+    "highlighted": true
   },
   {
-    "title": "IEEEXtreme 20.0",
-    "meta": "IEEE ECU Student Branch · 2026",
-    "description": "I earned a certificate for participating in ErrorCamp, the branch’s problem-solving bootcamp. I also competed in the IEEEXtreme programming challenge.",
-    "highlighted": false
+    "title": "Technical Instructor",
+    "meta": "ICPC ECU Community · Oct 2026 – Present",
+    "description": "I help prepare training materials, solve competitive programming problems and lead introductory problem-solving sessions.",
+    "volunteer": true
   },
   {
-    "title": "Volunteering",
-    "meta": "2026",
-    "description": "World Robot Games Egypt 2026, and HR volunteer at Made in Egypt (MIE'26), IEEE Egypt Section.",
-    "highlighted": false
+    "title": "Technical Member",
+    "meta": "IEEE ECU SB · Oct 2026 – Present",
+    "description": "I take technical courses through the student branch and apply what I learn in competitions.",
+    "volunteer": true
+  },
+  {
+    "title": "Vice Head of HR",
+    "meta": "IEEE ECU SB · Sep 2025 – Sep 2026",
+    "description": "I built a Google Sheets scoring system for 150+ candidate interviews and trained 50+ committee members in structured recruiting.",
+    "volunteer": true
+  },
+  {
+    "title": "Human Resources Specialist",
+    "meta": "IEEE ECU SB · Apr 2025 – Sep 2025",
+    "description": "I volunteered on the branch’s HR team before becoming Vice Head of HR.",
+    "volunteer": true
+  },
+  {
+    "title": "World Robot Games Egypt",
+    "meta": "Volunteer · 2026",
+    "volunteer": true
+  },
+  {
+    "title": "Made in Egypt",
+    "meta": "Human Resources Specialist · Feb 2026 – Jul 2026",
+    "volunteer": true
   }
 ]

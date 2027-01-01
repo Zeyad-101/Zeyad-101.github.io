@@ -86,7 +86,7 @@ const SECTIONS = {
     }],
   },
   achievements: {
-    label: 'Awards & leadership', file: 'data/achievements.json',
+    label: 'Awards & volunteering', file: 'data/achievements.json',
     groups: [{
       key: null, label: 'Entries', noun: 'entry',
       title: a => a.title, sub: a => (a.highlighted ? '★ gold' : a.meta || ''),
@@ -94,7 +94,8 @@ const SECTIONS = {
       fields: [
         F.text('title', 'Title'),
         F.text('meta', 'Organisation · date', { optional: true, hint: 'e.g. IEEE Egypt · Mar 2027' }),
-        F.area('description', 'Description'),
+        F.area('description', 'Description', { optional: true }),
+        F.bool('volunteer', 'Show under Volunteering'),
         F.bool('highlighted', 'Gold highlight'),
       ],
     }],

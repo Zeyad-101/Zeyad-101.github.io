@@ -2,10 +2,18 @@
   {
     "degree": "B.Eng. Software Engineering",
     "school": "Egyptian Chinese University (ECU), Cairo",
-    "dateRange": "Expected Jun 2029",
+    "dateRange": "Sep 2024 – Jun 2029 (expected)",
     "details": [
       "GPA 3.4 / 4.0",
       "Coursework: Data Structures, Algorithms, Databases, OOP, Operating Systems, Computer Networks"
+    ]
+  },
+  {
+    "degree": "IEEEXtreme 20.0 ErrorCamp",
+    "school": "IEEE ECU Student Branch",
+    "dateRange": "2026",
+    "details": [
+      "I earned a certificate of participation in the problem-solving bootcamp and also competed in the IEEEXtreme programming challenge."
     ]
   }
 ]

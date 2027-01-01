@@ -2,12 +2,12 @@
   {
     "category": "Languages",
     "primary": true,
-    "items": ["TypeScript", "JavaScript", "Python", "C++", "C", "SQL", "HTML/CSS"]
+    "items": ["Python", "TypeScript", "JavaScript", "SQL", "C++", "C", "HTML/CSS"]
   },
   {
     "category": "Frameworks & libraries",
     "primary": false,
-    "items": ["React", "Next.js", "Node.js", "FastAPI", "Vite", "Tailwind CSS", "Three.js", "Qt6", "PySide6", "Unity"]
+    "items": ["React", "Node.js", "FastAPI", "Next.js", "Vite", "Tailwind CSS", "Three.js", "Qt 6", "PySide6", "Unity"]
   },
   {
     "category": "Databases & APIs",
@@ -22,6 +22,6 @@
   {
     "category": "Embedded & automation",
     "primary": false,
-    "items": ["ESP32", "Arduino", "I2C", "OneWire", "n8n", "Power Automate"]
+    "items": ["n8n", "Power Automate", "ESP32", "Arduino", "I2C", "OneWire"]
   }
 ]

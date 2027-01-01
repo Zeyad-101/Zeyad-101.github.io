@@ -20,7 +20,7 @@
     "dateRange": "Aug 2026 – Sep 2026",
     "metrics": [],
     "bullets": [
-      "Built frontend features in React and JavaScript for Synk, a browser-based virtual events platform.",
+      "Built frontend features in React and JavaScript for SYNK, a browser-based virtual events platform.",
       "Ran automated and manual tests across devices to catch reliability issues before release."
     ]
   },
@@ -36,7 +36,7 @@
     "bullets": [
       "Built 5 n8n and Power Automate pipelines on the Lemlist and Google Sheets APIs, saving clients 3+ hours of manual work a week.",
       "Wrote Python scripts to validate client data and generate reports, cutting client onboarding from 2 hours to 20 minutes.",
-      "Audited the data and automation setups of 100+ prospects and found the gaps that turned 6 of them into clients."
+      "Reviewed automation gaps for 100+ prospects and helped convert six into clients."
     ]
   }
 ]

@@ -325,12 +325,16 @@ function renderExperience(jobs) {
 }
 
 function renderAchievements(items) {
-  document.getElementById('achievements-list').innerHTML = items.map(a => `
+  const cards = entries => entries.map(a => `
     <div class="award${a.highlighted ? ' gold' : ''}">
       <h3>${esc(a.title)}</h3>
       ${a.meta ? `<p class="org">${esc(a.meta)}</p>` : ''}
-      <p>${esc(a.description)}</p>
+      ${a.description ? `<p>${esc(a.description)}</p>` : ''}
     </div>`).join('');
+  const volunteering = items.filter(a => a.volunteer);
+  document.getElementById('achievements-list').innerHTML = cards(items.filter(a => !a.volunteer));
+  document.getElementById('volunteering-list').innerHTML = cards(volunteering);
+  document.getElementById('volunteering').hidden = !volunteering.length;
 }
 
 function renderEducation(items) {
@@ -363,7 +367,7 @@ async function loadContent() {
   }
   const get = f => draft?.[f]
     ? Promise.resolve(draft[f])
-    : fetch(`data/${f}.json?v=20261231c`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(f + ': ' + r.status); return r.json(); });
+    : fetch(`data/${f}.json?v=20270101a`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(f + ': ' + r.status); return r.json(); });
   const sections = {
     projects: renderProjects, experience: renderExperience, education: renderEducation,
     achievements: renderAchievements, skills: renderSkills,
